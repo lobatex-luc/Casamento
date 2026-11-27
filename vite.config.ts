@@ -46,6 +46,7 @@ function apiPlugin(env: Record<string, string>): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
+    base: mode === 'pages' ? './' : '/',
     plugins: [react(), tailwindcss(), apiPlugin(env)],
     server: { port: 5347, strictPort: false },
   }
