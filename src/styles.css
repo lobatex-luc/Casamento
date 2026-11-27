@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+/*
+  Ever & Aye design tokens. A pale linen-grey page framed by hairlines, cream
+  cards, near-black ink and a mustard accent taken from late-summer buttercups.
+  Display type is Instrument Serif (tight, condensed, unhurried); everything
+  else is Instrument Sans. Every token here is listed on /styleguide.
+*/
+@theme {
+  --font-display: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-canvas: #e8e7e3;
+  --color-canvas-2: #dfded9;
+  --color-paper: #f7f6f1;
+  --color-white: #ffffff;
+  --color-sand: #d8d5c8;
+  --color-line: #c6c5bf;
+  --color-line-soft: #d6d5cf;
+  --color-ink: #1d1d1b;
+  --color-ink-2: #2e2e2b;
+  --color-body: #3a3a36;
+  --color-muted: #5c5c57;
+  --color-faint: #76766f;
+  --color-mustard: #d9a90a;
+  --color-mustard-soft: #f4e6b4;
+  --color-mustard-ink: #765a00;
+  --color-rose: #c8352e;
+  --color-sage: #b8c5b0;
+  --color-sage-soft: #e3e9df;
+  --color-sage-ink: #3f5a3a;
+  --color-success: #3f6a3a;
+  --color-success-soft: #e1ebdd;
+  --color-danger: #a8322a;
+  --color-danger-soft: #f6e2df;
+  --color-scrim: #151513;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(29 29 27 / 0.05), 0 14px 32px -18px rgb(29 29 27 / 0.22);
+  --shadow-photo: 0 2px 4px rgb(29 29 27 / 0.06), 0 24px 44px -18px rgb(29 29 27 / 0.32);
+  --shadow-lift: 0 2px 6px rgb(29 29 27 / 0.08), 0 30px 60px -24px rgb(29 29 27 / 0.4);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 900ms;
+
+  --animate-rise: rise 1s var(--ease-out-soft) both;
+  --animate-drop-tilt: drop-tilt 1.2s var(--ease-out-soft) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-fade-in: fade-in 0.4s var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-tilt {
+    from { opacity: 0; transform: translateY(-28px) rotate(2deg); }
+    to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 8deg)); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt, -12deg)); }
+    50% { transform: translateY(-10px) rotate(calc(var(--tilt, -12deg) + 4deg)); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/*
+  State variants used by every interactive component. Each also matches a
+  data-force attribute so /styleguide can pin a real component in a state.
+*/
+@custom-variant hov (&:hover, &[data-force~='hover']);
+@custom-variant pressed (&:active, &[data-force~='pressed']);
+@custom-variant group-hov (:where(.group):hover &, :where(.group)[data-force~='hover'] &, :where(.group):focus-visible &);
+
+@layer base {
+  * {
+    corner-shape: squircle;
+  }
+  .round {
+    corner-shape: round;
+  }
+  html {
+    background-color: var(--color-canvas);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-mustard-soft);
+    color: var(--color-ink);
+  }
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible,
+  [data-force~='focus'] {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark:focus-visible,
+  .on-dark[data-force~='focus'],
+  .on-dark :focus-visible {
+    outline-color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Instrument Serif for every headline: tight tracking, short leading. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+}
+
+/* Small label above a headline. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-muted);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-canvas-2) 0%, var(--color-paper) 50%, var(--color-canvas-2) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Inline text link: ink, underlined, the underline thickens on hover. */
+@utility text-link {
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness var(--duration-fast);
+  &:hover, &[data-force~='hover'] {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* The hairline frame the whole site sits in, as on a printed order of service. */
+@utility frame {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  border-inline: 1px solid var(--color-line);
+}
