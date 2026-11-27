@@ -4,6 +4,7 @@ export type ApiResult<T = unknown> =
 
 /** POST JSON to an API route and normalise the response. */
 export async function postJson<T = unknown>(url: string, body: unknown): Promise<ApiResult<T>> {
+  if (import.meta.env.MODE === 'pages') return { ok: false, error: 'Esta é uma versão de visualização. O envio ainda não está ativo.' }
   try {
     const res = await fetch(url, {
       method: 'POST',
