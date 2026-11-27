@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, HashRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
@@ -50,21 +50,24 @@ function Pages() {
 }
 
 export function App() {
+  const isPages = import.meta.env.MODE === 'pages'
+  const Router = isPages ? HashRouter : BrowserRouter
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      <Router>
         <ToastProvider>
           <ScrollToTop />
-          <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+          <a href="#main" onClick={isPages ? (event) => { event.preventDefault(); document.getElementById('main')?.focus() } : undefined} className="sr-only z-[100] rounded-full bg-ink px-5 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
             Ir para o conteúdo
           </a>
           <div className="flex min-h-svh flex-col">
             <Nav />
+            {isPages && <p role="status" className="bg-paper px-5 py-3 text-center text-sm text-ink">Versão de visualização: confirmações de presença e pagamentos ainda não estão ativos.</p>}
             <Pages />
             <Footer />
           </div>
         </ToastProvider>
-      </BrowserRouter>
+      </Router>
     </MotionConfig>
   )
 }
