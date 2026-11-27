@@ -2,7 +2,6 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
-import app from './src/server/app'
 
 /**
  * Serves the `/api` routes during `vite dev` with the same Hono app the Netlify
@@ -28,6 +27,7 @@ function apiPlugin(env: Record<string, string>): Plugin {
             headers,
             body: method === 'GET' || method === 'HEAD' || !chunks.length ? undefined : Buffer.concat(chunks),
           })
+          const { default: app } = await import('./src/server/app')
           const response = await app.fetch(request, { STRIPE_SECRET_KEY: env.STRIPE_SECRET_KEY, SITE_ORIGIN: env.SITE_ORIGIN })
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))
