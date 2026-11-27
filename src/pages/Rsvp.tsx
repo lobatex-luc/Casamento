@@ -35,6 +35,7 @@ export function Rsvp() {
   const [busy, setBusy] = useState(false)
 
   const load = async (query: { code?: string; name?: string }) => {
+    if (import.meta.env.MODE === 'pages') { setError('A confirmação de presença ainda não está ativa nesta versão.'); return }
     setLoading(true)
     setError(undefined)
     const qs = query.code ? `code=${encodeURIComponent(query.code)}` : `name=${encodeURIComponent(query.name ?? '')}`
