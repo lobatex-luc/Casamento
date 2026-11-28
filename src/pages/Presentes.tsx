@@ -105,7 +105,7 @@ export function Presentes() {
               return (
                 <li key={gift.id}>
                   <Card tone="white" className="flex h-full flex-col overflow-hidden">
-                    <Photo name={gift.image} alt="" className="aspect-[4/3]" />
+                    <Photo src={gift.image} alt="" className="aspect-[4/3]" />
                     <div className="flex flex-1 flex-col gap-3 p-5">
                       <div className="flex items-baseline justify-between gap-3">
                         <h3 className="text-[16.5px] leading-snug font-medium text-ink">{gift.name}</h3>
