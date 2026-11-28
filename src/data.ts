@@ -9,25 +9,25 @@ export const COUPLE = {
   whatsapp: '+55 11 90000 0000',
 }
 
-// A data é um rascunho: troque por a data real do casamento.
+// Dados do casamento de Lucas e Mayara (27 de dezembro de 2026).
 export const EVENT = {
-  date: '2027-09-12',
-  time: '16h00',
-  city: 'Atibaia, SP',
-  rsvpBy: '2027-08-01',
+  date: '2026-12-27',
+  time: '14h00',
+  city: 'Itu, SP',
+  rsvpBy: '2026-12-10',
   ceremony: {
     label: 'Cerimônia',
-    place: 'Capela Nossa Senhora das Flores',
-    address: 'Estrada do Ipê, 1200 · Atibaia, SP',
-    time: '16h00',
-    map: 'https://www.google.com/maps/search/?api=1&query=Atibaia+SP',
+    place: 'Fazenda da família da noiva',
+    address: 'Itu · São Paulo',
+    time: '14h00',
+    map: 'https://www.google.com/maps/search/?api=1&query=Itu+SP',
   },
   reception: {
     label: 'Recepção',
-    place: 'Villa Ipê',
-    address: 'Estrada do Ipê, 1200 · Atibaia, SP',
-    time: '18h00',
-    map: 'https://www.google.com/maps/search/?api=1&query=Atibaia+SP',
+    place: 'Fazenda da família da noiva',
+    address: 'Itu · São Paulo',
+    time: 'a partir das 14h',
+    map: 'https://www.google.com/maps/search/?api=1&query=Itu+SP',
   },
 }
 
@@ -41,52 +41,52 @@ export const NAV = [
 export const MENU = [
   { label: 'O convite', to: '/', note: 'O começo de tudo' },
   { label: 'O dia', to: '/detalhes', note: 'Horários, endereços e traje' },
-  { label: 'Confirmação de presença', to: '/rsvp', note: 'Responda até 1º de agosto' },
+  { label: 'Confirmação de presença', to: '/rsvp', note: 'Responda até 10 de dezembro' },
   { label: 'Presentes', to: '/presentes', note: 'Lista e cota da lua de mel' },
 ]
 
 export const HOME = {
   kicker: 'Vamos nos casar',
-  invitation: 'Com a bênção das nossas famílias, convidamos você para celebrar com a gente o dia em que nossas vidas passam a ser uma só.',
-  lead: 'Uma tarde no campo, entre ipês e pessoas que amamos. Traga o seu melhor sorriso — e um sapato que aguente dançar até tarde.',
+  invitation: 'Este momento que estamos prestes a viver é um sonho sendo construído com muito amor, e não faria sentido celebrá-lo sem você. Criamos este site com carinho para compartilhar cada detalhe: a data, o local, a confirmação de presença e a lista de presentes.',
+  lead: 'Este momento que estamos prestes a viver é um sonho sendo construído com muito amor, e não faria sentido celebrá-lo sem você. Ter você ao nosso lado tornará tudo ainda mais especial.',
   countdownLabel: 'faltam',
   dayTitle: 'O nosso dia',
-  dayBody: 'A cerimônia começa às 16h e a festa segue até a madrugada. Tudo acontece no mesmo lugar, então não há deslocamento entre uma coisa e outra.',
+  dayBody: 'A cerimônia começa às 14h, na fazenda da família da noiva, em Itu. A recepção segue no mesmo lugar, então não há deslocamento entre uma coisa e outra.',
   storyTitle: 'Como chegamos até aqui',
   story: [
-    'Nos conhecemos numa fila de padaria em 2019, num sábado de chuva, discutindo quem tinha chegado primeiro. Lucas cedeu o lugar; Mayara não deixou barato e convidou ele para um café. O café virou almoço, o almoço virou domingo, e o domingo não terminou mais.',
-    'Sete anos depois, entre viagens de trem, mudanças de casa e dois gatos que não se suportam, a gente escolheu dizer sim em voz alta, na frente de todo mundo. Este site é o convite que a gente sempre quis fazer: simples, com o nosso nome, o nosso lugar e a nossa gente.',
+    'Foram muitos momentos, aprendizados e escolhas que nos trouxeram até aqui. Hoje, seguimos para uma nova etapa com alegria e a certeza de que é juntos que queremos caminhar. Vamos nos casar!',
+    'Estamos preparando esse dia com muito cuidado e carinho, pensando em cada detalhe. Queremos celebrar esse momento ao lado de pessoas especiais, que fazem parte da nossa história. Será um dia simples, verdadeiro e cheio de significado para nós.',
   ],
   galleryTitle: 'Nós dois',
   galleryBody: 'Alguns pedaços dos últimos anos, para quem chega agora conhecer um pouco da nossa história.',
   ctaTitle: 'Vai estar com a gente?',
-  ctaBody: 'Confirme sua presença até 1º de agosto. Cada convidado tem o próprio convite, e o seu nome abre a sua confirmação.',
+  ctaBody: 'Para que possamos preparar cada detalhe com atenção e afeto, pedimos, com carinho, que confirme sua presença até 10 de dezembro de 2026. Se desejar nos presentear, fique à vontade para escolher qualquer opção da lista de presentes.',
 }
 
 export const DETAILS = {
   eyebrow: 'O grande dia',
-  title: '12 de setembro de 2027',
-  body: 'Cerimônia e festa no mesmo lugar, no meio do verde. Chegue com meia hora de antecedência para pegar um lugar na primeira fila.',
+  title: '27 de dezembro de 2026',
+  body: 'Cerimônia e recepção na fazenda da família da noiva, em Itu. Chegue com meia hora de antecedência para pegar um lugar na primeira fila.',
   scheduleTitle: 'A ordem do dia',
   schedule: [
-    { time: '15h30', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
-    { time: '16h00', title: 'Cerimônia', note: 'No jardim das flores brancas. Pedimos que os celulares fiquem guardados.' },
-    { time: '17h00', title: 'Coquetel', note: 'Petiscos, drinks e a foto que a gente vai querer ter de todo mundo.' },
-    { time: '19h00', title: 'Jantar', note: 'Menu servido à mesa, com opções vegetariana e sem glúten.' },
-    { time: '21h00', title: 'Festa', note: 'A banda começa e a pista dificilmente esvazia.' },
-    { time: '02h00', title: 'Despedida', note: 'Um café, um abraço e até a próxima.' },
+    { time: '13h30', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
+    { time: '14h00', title: 'Cerimônia', note: 'No jardim da fazenda. Pedimos que os celulares fiquem guardados.' },
+    { time: '15h00', title: 'Coquetel', note: 'Petiscos, drinks e a foto que a gente vai querer ter de todo mundo.' },
+    { time: '17h00', title: 'Jantar', note: 'Menu servido à mesa, com opções vegetariana e sem glúten.' },
+    { time: '19h00', title: 'Festa', note: 'A banda começa e a pista dificilmente esvazia.' },
+    { time: '00h00', title: 'Despedida', note: 'Um café, um abraço e até a próxima.' },
   ],
   infoTitle: 'Antes de vir',
   info: [
     { icon: 'shirt' as const, title: 'Traje', body: 'Esporte fino. O chão é de terra e grama, então salto fino não é amigo do local.' },
     { icon: 'baby' as const, title: 'Crianças', body: 'Filhos são bem-vindos. Se o seu convite tiver lugares para eles, já estão contados.' },
-    { icon: 'car' as const, title: 'Como chegar', body: 'Fica a 60 km de São Paulo pela Fernão Dias. Há estacionamento gratuito na entrada e carros por aplicativo chegam bem.' },
+    { icon: 'car' as const, title: 'Como chegar', body: 'A fazenda fica em Itu, no interior de São Paulo. Há estacionamento no local e carros por aplicativo chegam bem.' },
     { icon: 'bed' as const, title: 'Hospedagem', body: 'Reservamos uma tarifa em três pousadas da cidade. Escreva para a gente e ajudamos a escolher.' },
   ],
   faqTitle: 'Perguntas que sempre chegam',
   faq: [
     { q: 'Posso levar acompanhante?', a: 'O número de lugares está no seu convite, logo depois do seu nome. Se precisar de mais um, fale com a gente antes de confirmar.' },
-    { q: 'Até quando posso confirmar?', a: 'Até 1º de agosto de 2027. Depois dessa data o buffet fecha a conta e não conseguimos abrir lugar.' },
+    { q: 'Até quando posso confirmar?', a: 'Até 10 de dezembro de 2026. Depois dessa data o buffet fecha a conta e não conseguimos abrir lugar.' },
     { q: 'Tem transporte do centro?', a: 'Sim, uma van sai do centro às 15h e volta no fim da festa. Avise na confirmação se quiser um lugar.' },
     { q: 'Vai chover?', a: 'Se chover, a cerimônia vai para o salão coberto e ninguém precisa correr pelo jardim.' },
   ],
@@ -109,7 +109,13 @@ export const RSVP = {
 
 export const FEED = {
   kicker: 'Lucas & Mayara',
-  ribbon: '12 de setembro de 2027 · Villa Ipê · Atibaia, SP',
+  ribbon: '27 de dezembro de 2026 · Fazenda da família da noiva · Itu, SP',
+}
+
+export const PADRINHOS = {
+  title: 'Padrinhos',
+  body: 'Aos nossos queridos padrinhos: é uma emoção única e indescritível tê-los ao nosso lado e poder partilhar com vocês toda a felicidade dessa nova etapa das nossas vidas. Desejamos tê-los como testemunhas do nosso sonho e do nosso amor.',
+  names: ['Ana Clara', 'Daiana', 'Bianca', 'Rafael', 'Breno', 'Kauê'],
 }
 
 // ---- Convidados ------------------------------------------------------------
@@ -157,17 +163,17 @@ export const FUND = {
 export const GIFTS_COPY = {
   eyebrow: 'Com carinho',
   title: 'Presentes',
-  body: 'A gente já tem casa cheia de coisas, então juntou aqui os dias que estamos esperando viver: uma noite na vila, um almoço longo, um barco sem plano. O que você der vai para um deles — ou para a cota que paga o resto.',
+  body: 'Devido à mudança para outro estado, não poderemos receber presentes físicos. Pensando nisso, disponibilizamos com carinho uma lista de presentes em formato de contribuição: os valores são simbólicos e nos ajudam a iniciar essa nova fase. Aqui estão os dias que estamos esperando viver — uma noite na vila, um almoço longo, um barco sem plano.',
   fundNote: 'Pode dividir um presente com outras pessoas ou deixar com a gente como usar.',
   thanks: 'Obrigado! O pagamento passou e o seu presente está marcado abaixo.',
   cancelled: 'Você fechou a página de pagamento antes de pagar. Nada foi cobrado.',
   given: 'Presenteado',
   listTitle: 'A lista',
-  listNote: 'Os valores são o presente inteiro. O cartão é processado pelo Stripe.',
+  listNote: 'Os valores são simbólicos. Você pode escolher até três presentes por compra.',
 }
 
 export const FOOTER = {
-  blurb: 'Lucas e Mayara se casam em 12 de setembro de 2027, na Villa Ipê, em Atibaia. Este site é o convite, a confirmação e a lista de presentes.',
+  blurb: 'Lucas e Mayara se casam em 27 de dezembro de 2026, na fazenda da família da noiva, em Itu. Este site é o convite, a confirmação e a lista de presentes.',
   columns: [
     { title: 'O casamento', links: [{ label: 'O convite', to: '/' }, { label: 'O dia', to: '/detalhes' }] },
     { title: 'Para os convidados', links: [{ label: 'Confirmar presença', to: '/rsvp' }, { label: 'Presentes', to: '/presentes' }] },
