@@ -14,7 +14,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle'
 const GALLERY = ['wKiss', 'wDance', 'wFriends'] as const
 
 export function Home() {
-  useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · 12 de setembro de 2027`)
+  useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · 27 de dezembro de 2026`)
   const days = daysUntil(EVENT.date)
   return (
     <>
