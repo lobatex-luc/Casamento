@@ -6,7 +6,7 @@ import { Card } from '../components/Card'
 import { PageHero } from '../components/PageHero'
 import { Photo } from '../components/Photo'
 import { SectionHeading } from '../components/SectionHeading'
-import { DETAILS, EVENT } from '../data'
+import { DETAILS, EVENT, PADRINHOS } from '../data'
 import { longDate } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -78,6 +78,19 @@ export function Detalhes() {
               )
             })}
           </div>
+        </section>
+
+        <section className="flex flex-col gap-8">
+          <SectionHeading title={PADRINHOS.title} body={PADRINHOS.body} />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PADRINHOS.names.map((name) => (
+              <li key={name}>
+                <Card tone="paper" className="flex items-center px-6 py-5">
+                  <h3 className="display text-[30px] leading-none text-ink">{name}</h3>
+                </Card>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="flex flex-col gap-6">
