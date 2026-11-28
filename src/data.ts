@@ -1,6 +1,6 @@
 // Todo o texto e os dados do convite de Lucas e Mayara vivem aqui. Mude os
 // nomes, a data, o local, os convidados e os presentes nesta única file.
-import { IMAGES, type ImageKey } from './lib/images'
+import { IMAGES } from './lib/images'
 
 export const COUPLE = {
   a: 'Lucas',
@@ -139,22 +139,66 @@ export const GUESTS: Guest[] = [
 ]
 
 // ---- Presentes -------------------------------------------------------------
-export type Gift = { id: string; name: string; price: number; note: string; image: ImageKey }
+// Lista real do site do casal no Casar.com (51 itens), com as fotos originais.
+export type Gift = { id: string; name: string; price: number; note: string; image: string }
 
 export const GIFTS: Gift[] = [
-  { id: 'primeira-noite', name: 'A primeira noite', price: 480, note: 'Uma diária na pousada da vila onde a gente começa a viagem.', image: 'vVineyard' },
-  { id: 'cafe-terraco', name: 'Café da manhã no terraço', price: 120, note: 'Pão, fruta e café forte, duas vezes, com o mar na frente.', image: 'yellowFlowers' },
-  { id: 'aula-cozinha', name: 'Aula de cozinha para dois', price: 320, note: 'Feira de manhã e almoço longo com uma cozinheira da região.', image: 'vLoft' },
-  { id: 'barco', name: 'Uma tarde no barco', price: 260, note: 'Barco de madeira, um comandante e nenhum plano para o resto do dia.', image: 'vCoast' },
-  { id: 'jantar-galpao', name: 'Jantar no galpão antigo', price: 380, note: 'A mesa para dois no restaurante da fazenda que a gente guarda há anos.', image: 'vBarn' },
-  { id: 'jardim', name: 'Um dia no jardim murado', price: 190, note: 'Entrada nos jardins e piquenique debaixo das tílias, se o tempo deixar.', image: 'vGarden' },
-  { id: 'degustacao', name: 'Visita e degustação', price: 150, note: 'Uma hora com o enólogo e três taças no terraço antes do jantar.', image: 'wHall' },
-  { id: 'disco', name: 'Um disco para a primeira dança', price: 90, note: 'A gente vai colocar para tocar em todo aniversário, alto, na cozinha.', image: 'wDance' },
+  { id: '182587030', name: 'Ajuda na primeira compra do mercado', price: 135, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/xl8PC_1768357249.jpeg' },
+  { id: '182449655', name: 'Ajuda no transporte dos noivos', price: 60, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/sZYd1_1768359142.jpeg' },
+  { id: '182449660', name: 'Ajuda para a noiva comer e não ficar mal humorada', price: 50, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/p8Ku4_1768359760.jpeg' },
+  { id: '182587441', name: 'Alexa para a noiva não mandar só no noivo', price: 286, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/lAgF9_1768357556.jpeg' },
+  { id: '182449641', name: 'Aparelho de Jantar Branco - 30 Peças', price: 135, note: 'Aparelho de jantar branco com 30 peças', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/aparelho_de_jantar_branco.jpg' },
+  { id: '182449617', name: 'Aspirador de Pó Vertical', price: 233, note: 'Aspirador de pó vertical', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/aspirador_po_vertical.jpg' },
+  { id: '182449637', name: 'Batedeira Planetária', price: 279, note: 'Batedeira planetária', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/batedeira_planetaria.jpg' },
+  { id: '182449597', name: 'Boleira de Vidro', price: 146, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/EQaj1_1768352337.jpeg' },
+  { id: '182581559', name: 'Cobertor para a noiva estar sempre coberta de razão', price: 127, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/d1EV7_1768355462.jpeg' },
+  { id: '182584197', name: 'Contribuição para a comida não acabar rápido demais', price: 140, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/AkT7b_1768356067.jpeg' },
+  { id: '182588094', name: 'Corte de cabelo do noivo', price: 43, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/g5oUw_1768357836.jpeg' },
+  { id: '182449607', name: 'Cota Jantar Romântico para o Casal', price: 155, note: 'Cota jantar romântico para o casal', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/cota_jantar_romantico_para_casal.jpg' },
+  { id: '182582854', name: 'Dar pitaco/ falar mal da festa', price: 3627, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/T9cFg_1768361476.jpeg' },
+  { id: '182586516', name: 'Deus tocou no seu coração e você quer ajudar na lua de mel do casal', price: 150, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/m3yfk_1768356942.jpeg' },
+  { id: '182583489', name: 'Dose de paciência para a noiva', price: 100, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/c5NMw_1768355925.jpeg' },
+  { id: '182449602', name: 'Escorredor de Pratos Inox', price: 114, note: 'Escorredor de pratos dobravel em bambu', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/9w8XA_1768346547.jpeg' },
+  { id: '182449613', name: 'Espelho Redondo 40 cm com Alça em Couro', price: 59, note: 'Espelho redondo 40 cm com alça em couro', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/espelho_redondo_alca_couro.jpg' },
+  { id: '182593933', name: 'Fazer pedido de casamento durante a festa', price: 1710, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/7jPBx_1768360515.jpeg' },
+  { id: '182449589', name: 'Ferro de Passar a Vapor', price: 85, note: 'Ferro de passar a vapor', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/ferro_de_passar_a_vapor.jpg' },
+  { id: '182449592', name: 'Frigideira Antiaderente - Tramontina - 3 peças', price: 118, note: 'Frigideira antiaderente', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/MP3A0_1768344645.jpeg' },
+  { id: '182594802', name: 'Ir de branco no casamento', price: 5666, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/6NM9X_1768361019.jpeg' },
+  { id: '182580681', name: 'Jogar o buquê na sua direção', price: 113, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/vw0SV_1768355338.jpeg' },
+  { id: '182449598', name: 'Jogo de Cama Listrado', price: 173, note: 'Jogo de cama listrado', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/B13hD_1768345321.jpeg' },
+  { id: '182449600', name: 'Jogo de Copos - 6 Peças', price: 48, note: 'Jogo de taças de cristal com 6 peças', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/8eypt_1768344830.jpeg' },
+  { id: '182449587', name: 'Jogo de Facas - Tramontina', price: 80, note: 'Jogo de facas', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/b5VPV_1768343983.jpeg' },
+  { id: '182449590', name: 'Jogo de Panelas', price: 210, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/aF2zU_1768352596.jpeg' },
+  { id: '182449608', name: 'Jogo de Taças para Sobremesa - 6 peças', price: 72, note: 'Jogo de taças para sobremesa 8 peças', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/0UE86_1768349189.jpeg' },
+  { id: '182449640', name: 'Jogo de Talheres Inox', price: 68, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/EH8Sr_1768353157.jpeg' },
+  { id: '182449591', name: 'Jogo de Tigelas - 6 peças', price: 65, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/C6FrV_1768349524.jpeg' },
+  { id: '182449609', name: 'Jogo de Xícaras para Café com Pires - 6 peças', price: 75, note: 'Jogo de xícaras para café 12 peças', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/Qzw4h_1768346896.jpeg' },
+  { id: '182449635', name: 'Jogo Edredom Casal Cinza - 3 Peças', price: 136, note: 'Edredom cinza 3 peças', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/jogo_edredom_cinza.jpg' },
+  { id: '182449595', name: 'Jogo Toalha de Banho - 4 Peças', price: 89, note: 'Jogo toalha de banho azul com 4 peças', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/3K60x_1768344423.jpeg' },
+  { id: '182449599', name: 'Kit churrasco para o noivo mostrar seu talento nato como churrasqueiro', price: 170, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/jtsa1_1768350271.jpeg' },
+  { id: '182593221', name: 'Levar alguém que não foi convidado', price: 1425, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/NWI3V_1768360087.jpeg' },
+  { id: '182449588', name: 'Lixeira Inox 3 litros', price: 60, note: 'Lixeira inox 3 litros', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/lixeira_inox_3_litros.jpg' },
+  { id: '182449621', name: 'Manta Tricot Cinza 125cm x 150cm', price: 50, note: 'Manta tricot cinza 125m x 150cm', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/C6t0E_1768347361.jpeg' },
+  { id: '182449603', name: 'Mesa de Centro Retangular Retrô Bege/Madeira', price: 220, note: 'Mesa de centro retangular retrô bege', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/mesa_centro_retangular_retro.jpg' },
+  { id: '182449616', name: 'Mixer 3 em 1 Vermelho', price: 225, note: 'Mixer 3 em 1 vermelho', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/mixer-vermelho-com-utensilios.jpg' },
+  { id: '182591023', name: 'Mochila para a noiva levar só o necessário na viagem', price: 80, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/5GeFF_1768358977.jpeg' },
+  { id: '182449601', name: 'Porta Tempero em Inox', price: 89, note: 'Porta condimentos base giratória', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/YB5PT_1768345001.jpeg' },
+  { id: '182449586', name: 'Primeiro aluguel', price: 356, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/RAk5t_1768343419.jpeg' },
+  { id: '182578995', name: 'Primeiro lugar na fila do buffet', price: 57, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/gOu7V_1768354808.jpeg' },
+  { id: '182449631', name: 'Processador de Alimentos Preto - 800W', price: 198, note: 'Processador de Alimentos Preto - 800W', image: 'https://cdn-assets-legacy.casar.com/img/presentes/casamento/processador_preto_800w.jpg' },
+  { id: '182449629', name: 'Quadro Decorativo', price: 75, note: 'Quadro Decorativo', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/OTQ5M_1768347683.jpeg' },
+  { id: '182449636', name: 'Sapateira Compacta em Madeira', price: 123, note: 'Sapateira em madeira branca/natural', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/2Ahr1_1768352849.jpeg' },
+  { id: '182576196', name: 'Só pra não dizer que não dei nada', price: 35, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/I0jjY_1768354083.jpeg' },
+  { id: '182589202', name: 'Tapete de boas vindas', price: 79, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/1IPBk_1768358313.jpeg' },
+  { id: '182449661', name: 'Tapete Para Sala de Estar', price: 169, note: 'Tapete persa artesanal 1,49 x 2,05cm', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/Y0SwF_1768351967.jpeg' },
+  { id: '182585848', name: 'Taxa para o buquê não cair na sua namorada', price: 135, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/I7BGu_1768356740.jpeg' },
+  { id: '182579331', name: 'Toma aqui seu 50 reais', price: 52, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/C3iXp_1768354974.jpeg' },
+  { id: '182588413', name: 'Travesseiro para não ficarem brigando por um só', price: 72, note: '', image: 'https://cdn-assets-legacy.casar.com/thumb/400x400/dados/sitenoivos/wed1317390/presentes/my3hQ_1768358050.jpeg' },
 ]
 
 export const FUND = {
   title: 'Cota da lua de mel',
-  body: 'Três semanas pela América do Sul, quase tudo de trem. Contribua com o que quiser para as passagens, as pousadas e os almoços compridos.',
+  body: 'Se preferir, contribua com o valor que quiser para a nossa lua de mel: as passagens, as pousadas e os almoços compridos.',
   min: 50,
   max: 5000,
   presets: [100, 200, 500, 1000],
@@ -163,13 +207,13 @@ export const FUND = {
 export const GIFTS_COPY = {
   eyebrow: 'Com carinho',
   title: 'Presentes',
-  body: 'Devido à mudança para outro estado, não poderemos receber presentes físicos. Pensando nisso, disponibilizamos com carinho uma lista de presentes em formato de contribuição: os valores são simbólicos e nos ajudam a iniciar essa nova fase. Aqui estão os dias que estamos esperando viver — uma noite na vila, um almoço longo, um barco sem plano.',
+  body: 'Devido à mudança para outro estado, não poderemos receber presentes físicos. Pensando nisso, disponibilizamos com carinho uma lista de presentes em formato de contribuição: os itens são simbólicos e o valor escolhido chega para a gente em dinheiro, ajudando a montar o nosso novo lar. Contribua com o que couber no bolso — a sua presença já é o presente maior.',
   fundNote: 'Pode dividir um presente com outras pessoas ou deixar com a gente como usar.',
   thanks: 'Obrigado! O pagamento passou e o seu presente está marcado abaixo.',
   cancelled: 'Você fechou a página de pagamento antes de pagar. Nada foi cobrado.',
   given: 'Presenteado',
   listTitle: 'A lista',
-  listNote: 'Os valores são simbólicos. Você pode escolher até três presentes por compra.',
+  listNote: 'Os itens são ilustrativos e o casal recebe o valor escolhido. Você pode escolher até três presentes por compra.',
 }
 
 export const FOOTER = {
