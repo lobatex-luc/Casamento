@@ -97,11 +97,14 @@ export function Home() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="flex flex-col gap-6">
             <p className="eyebrow animate-rise">{HOME.kicker}</p>
-            <h1 className="display animate-rise text-[clamp(58px,9vw,124px)] leading-[0.9] tracking-[-0.02em] text-ink">
-              {COUPLE.a} <span className="mx-[0.06em] italic">&amp;</span>
-              <br />
-              {COUPLE.b}
-            </h1>
+            <div className="flex items-center gap-3 sm:gap-5">
+              <h1 className="display animate-rise text-[clamp(50px,8.4vw,124px)] leading-[0.9] tracking-[-0.02em] text-ink">
+                {COUPLE.a} <span className="mx-[0.06em] italic">&amp;</span>
+                <br />
+                {COUPLE.b}
+              </h1>
+              <Monogram compact className="animate-rise mt-1 shrink-0 pl-3" />
+            </div>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-muted">
               <span>{longDate(EVENT.date)}</span>
               <span aria-hidden className="text-line">
@@ -118,8 +121,7 @@ export function Home() {
               </ButtonLink>
             </div>
           </div>
-          <div className="flex flex-col items-center gap-8 sm:gap-10">
-            <Monogram className="animate-rise" />
+          <div className="flex flex-col items-center">
             <HeroSlides
               slides={COUPLE_PHOTOS.gallery}
               tilt={-5}
