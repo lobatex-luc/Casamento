@@ -5,117 +5,124 @@ import { IMAGES } from './lib/images'
 export const COUPLE = {
   a: 'Lucas',
   b: 'Mayara',
-  email: 'lucasemayara@example.com',
-  whatsapp: '+55 11 90000 0000',
+  whatsapp: '5547920002728',
+  whatsappLabel: '(47) 92000-2728',
 }
 
-// Dados do casamento de Lucas e Mayara (27 de dezembro de 2026).
+// Dados do casamento de Lucas e Mayara (10 de setembro de 2027).
 export const EVENT = {
-  date: '2026-12-27',
-  time: '14h00',
+  date: '2027-09-10',
+  time: '10h00',
   city: 'Itu, SP',
-  rsvpBy: '2026-12-10',
-  ceremony: {
-    label: 'Cerimônia',
-    place: 'Fazenda da família da noiva',
-    address: 'Itu · São Paulo',
-    time: '14h00',
-    map: 'https://www.google.com/maps/search/?api=1&query=Itu+SP',
+  // Nome do local: preencha quando estiver definido. Enquanto estiver vazio,
+  // o site mostra "Local a definir".
+  venue: {
+    name: '',
+    address: 'Itu, SP',
   },
-  reception: {
-    label: 'Recepção',
-    place: 'Fazenda da família da noiva',
-    address: 'Itu · São Paulo',
-    time: 'a partir das 14h',
-    map: 'https://www.google.com/maps/search/?api=1&query=Itu+SP',
-  },
+  mapsUrl: 'https://maps.app.goo.gl/Cd88aXV8dk4W2aKn7?g_st=iw',
+}
+
+// Confirmação de presença pelo WhatsApp dos noivos.
+export const WHATSAPP = {
+  number: COUPLE.whatsapp,
+  label: COUPLE.whatsappLabel,
+  message: (name: string, people: number) =>
+    `Olá! Confirmo minha presença no casamento de Lucas e Mayara, dia 10/09/2027. Nome do convite: ${name}. Quantidade de pessoas: ${people}.`,
+  url: (name: string, people: number) =>
+    `https://wa.me/${COUPLE.whatsapp}?text=${encodeURIComponent(WHATSAPP.message(name, people))}`,
 }
 
 export const NAV = [
   { label: 'O convite', to: '/' },
-  { label: 'O dia', to: '/detalhes' },
-  { label: 'RSVP', to: '/rsvp' },
+  { label: 'O casal', to: '/#o-casal' },
+  { label: 'Confirmação', to: '/#confirmar' },
   { label: 'Presentes', to: '/presentes' },
 ]
 
 export const MENU = [
   { label: 'O convite', to: '/', note: 'O começo de tudo' },
-  { label: 'O dia', to: '/detalhes', note: 'Horários, endereços e traje' },
-  { label: 'Confirmação de presença', to: '/rsvp', note: 'Responda até 10 de dezembro' },
+  { label: 'O casal', to: '/#o-casal', note: 'Nossa história' },
+  { label: 'Confirmação de presença', to: '/#confirmar', note: 'Pelo WhatsApp' },
+  { label: 'Recepção', to: '/#recepcao', note: 'Itu, SP · 10h' },
+  { label: 'O dia', to: '/detalhes', note: 'Horários e como chegar' },
   { label: 'Presentes', to: '/presentes', note: 'Lista e cota da lua de mel' },
 ]
 
 export const HOME = {
   kicker: 'Vamos nos casar',
-  invitation: 'Este momento que estamos prestes a viver é um sonho sendo construído com muito amor, e não faria sentido celebrá-lo sem você. Criamos este site com carinho para compartilhar cada detalhe: a data, o local, a confirmação de presença e a lista de presentes.',
-  lead: 'Este momento que estamos prestes a viver é um sonho sendo construído com muito amor, e não faria sentido celebrá-lo sem você. Ter você ao nosso lado tornará tudo ainda mais especial.',
-  countdownLabel: 'faltam',
-  dayTitle: 'O nosso dia',
-  dayBody: 'A cerimônia começa às 14h, na fazenda da família da noiva, em Itu. A recepção segue no mesmo lugar, então não há deslocamento entre uma coisa e outra.',
-  storyTitle: 'Como chegamos até aqui',
-  story: [
-    'Foram muitos momentos, aprendizados e escolhas que nos trouxeram até aqui. Hoje, seguimos para uma nova etapa com alegria e a certeza de que é juntos que queremos caminhar. Vamos nos casar!',
-    'Estamos preparando esse dia com muito cuidado e carinho, pensando em cada detalhe. Queremos celebrar esse momento ao lado de pessoas especiais, que fazem parte da nossa história. Será um dia simples, verdadeiro e cheio de significado para nós.',
+  // Texto de boas-vindas. Os trechos entre ** aparecem em negrito.
+  welcome: [
+    '**Querido(a) Convidado(a),**',
+    'Este momento que estamos prestes a viver é um sonho sendo construído com muito amor, e não faria sentido celebrá-lo sem você. Criamos este site com carinho para compartilhar cada detalhe do nosso casamento: a **Data**, o **Local**, a **Confirmação de Presença** e a **Lista de presentes**.',
+    'Ter você ao nosso lado, celebrando esse dia tão especial, tornará tudo ainda mais significativo para nós.',
+    'Para que possamos preparar cada detalhe com atenção e afeto, pedimos, com carinho, que confirme sua presença no menu “**Confirme Sua Presença**”.',
+    'Se desejar nos presentear, fique à vontade para escolher qualquer opção da **Lista de Presentes**. Sua presença já é um presente imenso, mas todo gesto será recebido com muita gratidão.',
+    'Esperamos você de braços abertos e com o coração cheio de alegria para celebrar conosco o início dessa nova etapa das nossas vidas.',
   ],
-  galleryTitle: 'Nós dois',
-  galleryBody: 'Alguns pedaços dos últimos anos, para quem chega agora conhecer um pouco da nossa história.',
-  ctaTitle: 'Vai estar com a gente?',
-  ctaBody: 'Para que possamos preparar cada detalhe com atenção e afeto, pedimos, com carinho, que confirme sua presença até 10 de dezembro de 2026. Se desejar nos presentear, fique à vontade para escolher qualquer opção da lista de presentes.',
+  countdownTitle: 'Contagem regressiva',
+  storyTitle: 'O casal',
+  story: [
+    'Foram muitos momentos, aprendizados e escolhas que nos trouxeram até aqui. Hoje, seguimos para uma nova etapa com alegria e a certeza de que é juntos que queremos caminhar... Vamos nos casar!!!',
+    'Estamos preparando esse dia com muito cuidado e carinho, pensando em cada detalhe.',
+    'Queremos celebrar esse momento ao lado de pessoas especiais, que fazem parte da nossa história.',
+    'Será um dia simples, verdadeiro e cheio de significado para nós.',
+  ],
+  venueTitle: 'Recepção',
+  venueBody: 'O casal convida para a cerimônia no dia 10 de setembro de 2027, às 10h, em Itu, SP.',
+  rsvpTitle: 'Confirme sua presença',
+  rsvpBody: 'Escreva o nome do convite e quantas pessoas vêm. A confirmação abre no WhatsApp, já com a mensagem pronta.',
+  giftsTitle: 'Lista de presentes',
+  giftsBody: 'Se desejar nos presentear, a lista está pronta: são itens simbólicos e uma cota para a lua de mel.',
 }
 
 export const DETAILS = {
   eyebrow: 'O grande dia',
-  title: '27 de dezembro de 2026',
-  body: 'Cerimônia e recepção na fazenda da família da noiva, em Itu. Chegue com meia hora de antecedência para pegar um lugar na primeira fila.',
+  title: '10 de setembro de 2027',
+  body: 'A cerimônia começa às 10h, em Itu, SP. Chegue com um pouco de antecedência para se acomodar com calma.',
   scheduleTitle: 'A ordem do dia',
   schedule: [
-    { time: '13h30', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
-    { time: '14h00', title: 'Cerimônia', note: 'No jardim da fazenda. Pedimos que os celulares fiquem guardados.' },
-    { time: '15h00', title: 'Coquetel', note: 'Petiscos, drinks e a foto que a gente vai querer ter de todo mundo.' },
-    { time: '17h00', title: 'Jantar', note: 'Menu servido à mesa, com opções vegetariana e sem glúten.' },
-    { time: '19h00', title: 'Festa', note: 'A banda começa e a pista dificilmente esvazia.' },
-    { time: '00h00', title: 'Despedida', note: 'Um café, um abraço e até a próxima.' },
+    { time: '09h30', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
+    { time: '10h00', title: 'Cerimônia', note: 'Pedimos que os celulares fiquem guardados durante a cerimônia.' },
+    { time: '11h00', title: 'Coquetel', note: 'Petiscos, drinks e a foto que a gente vai querer ter de todo mundo.' },
+    { time: '13h00', title: 'Almoço', note: 'Menu servido à mesa, com opções vegetariana e sem glúten.' },
+    { time: '15h00', title: 'Festa', note: 'A música começa e a pista dificilmente esvazia.' },
+    { time: '18h00', title: 'Despedida', note: 'Um café, um abraço e até a próxima.' },
   ],
   infoTitle: 'Antes de vir',
   info: [
-    { icon: 'shirt' as const, title: 'Traje', body: 'Esporte fino. O chão é de terra e grama, então salto fino não é amigo do local.' },
+    { icon: 'shirt' as const, title: 'Traje', body: 'Esporte fino. Como a celebração é durante o dia, roupas leves e confortáveis funcionam bem.' },
     { icon: 'baby' as const, title: 'Crianças', body: 'Filhos são bem-vindos. Se o seu convite tiver lugares para eles, já estão contados.' },
-    { icon: 'car' as const, title: 'Como chegar', body: 'A fazenda fica em Itu, no interior de São Paulo. Há estacionamento no local e carros por aplicativo chegam bem.' },
-    { icon: 'bed' as const, title: 'Hospedagem', body: 'Reservamos uma tarifa em três pousadas da cidade. Escreva para a gente e ajudamos a escolher.' },
+    { icon: 'car' as const, title: 'Como chegar', body: 'O local fica em Itu, no interior de São Paulo. Se precisar de carona ou de transporte, fale com a gente.' },
+    { icon: 'bed' as const, title: 'Hospedagem', body: 'Ainda estamos fechando as dicas de onde ficar. Se precisar de ajuda para escolher, fale com a gente.' },
   ],
   faqTitle: 'Perguntas que sempre chegam',
   faq: [
-    { q: 'Posso levar acompanhante?', a: 'O número de lugares está no seu convite, logo depois do seu nome. Se precisar de mais um, fale com a gente antes de confirmar.' },
-    { q: 'Até quando posso confirmar?', a: 'Até 10 de dezembro de 2026. Depois dessa data o buffet fecha a conta e não conseguimos abrir lugar.' },
-    { q: 'Tem transporte do centro?', a: 'Sim, uma van sai do centro às 15h e volta no fim da festa. Avise na confirmação se quiser um lugar.' },
-    { q: 'Vai chover?', a: 'Se chover, a cerimônia vai para o salão coberto e ninguém precisa correr pelo jardim.' },
+    { q: 'Posso levar acompanhante?', a: 'O número de lugares está no seu convite. Se precisar de mais um, fale com a gente antes de confirmar.' },
+    { q: 'Como confirmo presença?', a: 'Pelo botão “Confirmar pelo WhatsApp” no site. A mensagem já vai pronta com o nome do convite e a quantidade de pessoas.' },
+    { q: 'Tem transporte do centro?', a: 'Fale com a gente pelo WhatsApp: organizamos as caronas conforme a lista de confirmados.' },
+    { q: 'Vai chover?', a: 'Se chover, a cerimônia vai para um espaço coberto e ninguém precisa correr.' },
   ],
-}
-
-export const RSVP = {
-  eyebrow: 'Confirmação',
-  title: 'Você vem?',
-  body: 'Cada convidado tem o próprio convite. Digite seu nome como está no convite ou abra o seu link pessoal, e a sua confirmação aparece aqui.',
-  findLabel: 'Seu nome no convite',
-  findHint: 'Nome e sobrenome, sem abreviações.',
-  findCta: 'Abrir meu convite',
-  notFound: 'Não encontramos esse nome. Tente o nome completo como está no convite ou fale com a gente.',
-  thanks: 'Está confirmado. Guardamos sua resposta e você pode mudá-la até a data limite.',
-  accepts: 'Sim, estarei lá',
-  declines: 'Não poderei ir',
-  change: 'Mudar minha resposta',
-  seatsHint: 'Este convite cobre',
 }
 
 export const FEED = {
   kicker: 'Lucas & Mayara',
-  ribbon: '27 de dezembro de 2026 · Fazenda da família da noiva · Itu, SP',
+  ribbon: '10 de setembro de 2027 · Itu, SP',
 }
 
-export const PADRINHOS = {
-  title: 'Padrinhos',
-  body: 'Aos nossos queridos padrinhos: é uma emoção única e indescritível tê-los ao nosso lado e poder partilhar com vocês toda a felicidade dessa nova etapa das nossas vidas. Desejamos tê-los como testemunhas do nosso sonho e do nosso amor.',
-  names: ['Ana Clara', 'Daiana', 'Bianca', 'Rafael', 'Breno', 'Kauê'],
+const couplePhoto = (file: string) => `${import.meta.env.BASE_URL}images/casal/${file}`
+
+// Fotos reais do casal, baixadas do site do Casar.com para dentro do projeto.
+export const COUPLE_PHOTOS = {
+  hero: couplePhoto('carrossel-1.webp'),
+  mayara: couplePhoto('mayara.webp'),
+  lucas: couplePhoto('lucas.webp'),
+  gallery: [
+    { src: couplePhoto('carrossel-1.webp'), alt: 'Lucas e Mayara juntos, sorrindo' },
+    { src: couplePhoto('carrossel-2.webp'), alt: 'Lucas e Mayara em um passeio' },
+    { src: couplePhoto('carrossel-3.webp'), alt: 'Lucas e Mayara em um restaurante' },
+    { src: couplePhoto('carrossel-4.webp'), alt: 'Lucas e Mayara de perto' },
+  ],
 }
 
 // ---- Convidados ------------------------------------------------------------
@@ -139,7 +146,6 @@ export const GUESTS: Guest[] = [
 ]
 
 // ---- Presentes -------------------------------------------------------------
-// Lista real do site do casal no Casar.com (51 itens), com as fotos originais.
 export type Gift = { id: string; name: string; price: number; note: string; image: string }
 
 export const GIFTS: Gift[] = [
@@ -217,10 +223,10 @@ export const GIFTS_COPY = {
 }
 
 export const FOOTER = {
-  blurb: 'Lucas e Mayara se casam em 27 de dezembro de 2026, na fazenda da família da noiva, em Itu. Este site é o convite, a confirmação e a lista de presentes.',
+  blurb: 'Lucas e Mayara se casam em 10 de setembro de 2027, em Itu. Este site é o convite, a confirmação e a lista de presentes.',
   columns: [
-    { title: 'O casamento', links: [{ label: 'O convite', to: '/' }, { label: 'O dia', to: '/detalhes' }] },
-    { title: 'Para os convidados', links: [{ label: 'Confirmar presença', to: '/rsvp' }, { label: 'Presentes', to: '/presentes' }] },
+    { title: 'O casamento', links: [{ label: 'O convite', to: '/' }, { label: 'O casal', to: '/#o-casal' }, { label: 'O dia', to: '/detalhes' }] },
+    { title: 'Para os convidados', links: [{ label: 'Confirmar presença', to: '/#confirmar' }, { label: 'Presentes', to: '/presentes' }] },
   ],
 }
 

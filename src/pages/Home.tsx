@@ -1,21 +1,96 @@
-import { CalendarHeart, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 
-import { ButtonLink } from '../components/Button'
+import { Button, ButtonAnchor, ButtonLink } from '../components/Button'
 import { Card } from '../components/Card'
+import { Carousel } from '../components/Carousel'
+import { Countdown } from '../components/Countdown'
+import { Field, Input } from '../components/Field'
 import { Marquee } from '../components/Marquee'
+import { Monogram } from '../components/Monogram'
 import { Photo } from '../components/Photo'
 import { SectionHeading } from '../components/SectionHeading'
+import { Sprig } from '../components/Sprig'
 import { TiltPhoto } from '../components/TiltPhoto'
-import { Reveal } from '../components/Reveal'
-import { COUPLE, EVENT, FEED, HOME } from '../data'
-import { daysUntil, longDate } from '../lib/format'
+import { COUPLE, COUPLE_PHOTOS, EVENT, FEED, HOME, WHATSAPP } from '../data'
+import { longDate } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
-const GALLERY = ['wKiss', 'wDance', 'wFriends'] as const
+/** Deixa em negrito os trechos entre ** do texto. */
+function withBold(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith('**') ? (
+      <strong key={index} className="font-semibold text-ink">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <span key={index}>{part}</span>
+    ),
+  )
+}
+
+function Confirm() {
+  const [name, setName] = useState('')
+  const [people, setPeople] = useState('2')
+  const [errors, setErrors] = useState<{ name?: string; people?: string }>({})
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    const next: typeof errors = {}
+    if (name.trim().length < 2) next.name = 'Escreva o nome do convite.'
+    const quantity = Number(people)
+    if (!Number.isInteger(quantity) || quantity < 1) next.people = 'Informe quantas pessoas vêm.'
+    setErrors(next)
+    if (Object.keys(next).length) return
+    window.open(WHATSAPP.url(name.trim(), quantity), '_blank', 'noopener,noreferrer')
+  }
+
+  return (
+    <section id="confirmar" className="frame scroll-mt-24 border-t border-line bg-paper px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+        <SectionHeading align="center" title={HOME.rsvpTitle} body={HOME.rsvpBody} />
+        <Card tone="white" className="p-6 sm:p-8">
+          <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
+            <Field label="Nome do convite" hint="Ex.: Tia Ana e Família" error={errors.name}>
+              <Input
+                autoComplete="name"
+                placeholder="Tia Ana e Família"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </Field>
+            <Field label="Quantidade de pessoas" error={errors.people}>
+              <Input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={30}
+                value={people}
+                onChange={(event) => setPeople(event.target.value)}
+              />
+            </Field>
+            <div className="flex flex-col gap-3">
+              <Button type="submit" className="self-start" arrow>
+                Confirmar pelo WhatsApp
+              </Button>
+              <p className="text-[13px] leading-relaxed text-muted">
+                Vai abrir o WhatsApp com a mensagem já escrita. É só enviar. Se preferir, fale direto:{' '}
+                <a className="text-link" href={`https://wa.me/${WHATSAPP.number}`} target="_blank" rel="noreferrer">
+                  {WHATSAPP.label}
+                </a>
+                .
+              </p>
+            </div>
+          </form>
+        </Card>
+      </div>
+    </section>
+  )
+}
 
 export function Home() {
-  useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · 27 de dezembro de 2026`)
-  const days = daysUntil(EVENT.date)
+  useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · 10 de setembro de 2027`)
+
   return (
     <>
       <section className="frame px-5 pt-10 pb-12 sm:px-10 lg:px-20 lg:pt-14 lg:pb-16">
@@ -29,12 +104,13 @@ export function Home() {
             </h1>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-muted">
               <span>{longDate(EVENT.date)}</span>
-              <span aria-hidden className="text-line">·</span>
+              <span aria-hidden className="text-line">
+                ·
+              </span>
               <span>{EVENT.city}</span>
             </p>
-            <p className="max-w-lg text-[16.5px] leading-relaxed text-body">{HOME.invitation}</p>
             <div className="flex flex-wrap items-center gap-3">
-              <ButtonLink to="/rsvp" arrow>
+              <ButtonLink to="/#confirmar" arrow>
                 Confirmar presença
               </ButtonLink>
               <ButtonLink to="/detalhes" variant="outline">
@@ -42,85 +118,89 @@ export function Home() {
               </ButtonLink>
             </div>
           </div>
-          <TiltPhoto name="wEmbrace" alt="Retrato do casal ao ar livre" tilt={-5} className="mx-auto w-full max-w-sm lg:max-w-md" priority />
+          <TiltPhoto src={COUPLE_PHOTOS.hero} alt="Lucas e Mayara" tilt={-5} className="mx-auto w-[86%] max-w-sm sm:w-full lg:max-w-md" priority>
+            <Monogram />
+          </TiltPhoto>
+        </div>
+      </section>
+
+      <section className="frame border-t border-line px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
+        <div className="mx-auto flex max-w-2xl flex-col gap-5 text-center">
+          {HOME.welcome.map((paragraph) => (
+            <p key={paragraph.slice(0, 28)} className="text-[15.5px] leading-relaxed text-body">
+              {withBold(paragraph)}
+            </p>
+          ))}
         </div>
       </section>
 
       <Marquee text={FEED.ribbon} />
 
-      <section className="frame grid gap-6 px-5 py-12 sm:grid-cols-[auto_1fr] sm:items-center sm:px-10 lg:px-20">
-        <div className="flex flex-col">
-          <span className="text-[13px] text-muted">Faltam</span>
-          <p className="display text-[clamp(54px,7vw,92px)] leading-none text-ink">
-            {days}
-            <span className="ml-2 text-[16px] font-sans tracking-normal text-muted">{days === 1 ? 'dia' : 'dias'}</span>
-          </p>
-        </div>
-        <p className="max-w-xl text-[15px] leading-relaxed text-body sm:justify-self-end">{HOME.lead}</p>
+      <section className="frame border-t border-line px-5 py-12 sm:px-10 lg:px-20 lg:py-14">
+        <Countdown />
       </section>
 
-      <section className="frame flex flex-col gap-8 border-t border-line px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
-        <SectionHeading title={HOME.dayTitle} body={HOME.dayBody} />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {[EVENT.ceremony, EVENT.reception].map((venue) => (
-            <Card key={venue.label} tone="paper" className="flex flex-col gap-3 p-6">
-              <span className="text-[12.5px] tracking-wide text-muted">{venue.label}</span>
-              <h3 className="display text-[30px] leading-tight text-ink">{venue.place}</h3>
-              <p className="text-[15px] text-body">{venue.time}</p>
-              <p className="flex items-start gap-2 text-[14px] text-muted">
-                <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
-                {venue.address}
-              </p>
-            </Card>
-          ))}
+      <section id="o-casal" className="frame flex scroll-mt-24 flex-col items-center gap-8 border-t border-line px-5 py-14 text-center sm:px-10 lg:px-20 lg:py-20">
+        <Sprig className="h-10 w-40 text-olive" />
+        <SectionHeading align="center" title={HOME.storyTitle} />
+        <div className="flex items-start justify-center gap-8 sm:gap-12">
+          <figure className="flex flex-col items-center gap-3">
+            <Photo src={COUPLE_PHOTOS.mayara} alt="Mayara" className="round size-28 rounded-full border border-line sm:size-40" />
+            <figcaption className="eyebrow">Mayara</figcaption>
+          </figure>
+          <figure className="flex flex-col items-center gap-3">
+            <Photo src={COUPLE_PHOTOS.lucas} alt="Lucas" className="round size-28 rounded-full border border-line sm:size-40" />
+            <figcaption className="eyebrow">Lucas</figcaption>
+          </figure>
         </div>
-        <div>
-          <ButtonLink to="/detalhes" variant="outline" arrow>
-            Horários, traje e como chegar
-          </ButtonLink>
-        </div>
-      </section>
-
-      <section className="frame grid gap-10 border-t border-line px-5 py-14 sm:px-10 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:px-20 lg:py-20">
-        <Reveal className="flex flex-col gap-5">
-          <SectionHeading title={HOME.storyTitle} />
+        <div className="flex max-w-2xl flex-col gap-4">
           {HOME.story.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="max-w-xl text-[15.5px] leading-relaxed text-body">
+            <p key={paragraph.slice(0, 28)} className="text-[15.5px] leading-relaxed text-body">
               {paragraph}
             </p>
           ))}
-        </Reveal>
-        <TiltPhoto name="wWindow" alt="A noiva olhando pela janela antes da cerimônia" tilt={4} className="mx-auto w-full max-w-xs lg:max-w-sm" />
+        </div>
+        <Carousel slides={COUPLE_PHOTOS.gallery} />
+        <Sprig className="h-10 w-40 rotate-180 text-olive" />
       </section>
 
-      <section className="frame flex flex-col gap-8 border-t border-line px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
-        <SectionHeading title={HOME.galleryTitle} body={HOME.galleryBody} />
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {GALLERY.map((name, i) => (
-            <li key={name}>
-              <Photo name={name} alt={`Foto ${i + 1} de nós dois`} className="aspect-[3/4] rounded-[var(--radius-md)]" />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Confirm />
 
-      <section className="border-t border-line bg-paper">
-        <div className="frame flex flex-col items-start gap-6 px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
-          <span className="eyebrow">RSVP</span>
-          <h2 className="display max-w-2xl text-[clamp(38px,4.6vw,68px)] leading-tight text-ink">{HOME.ctaTitle}</h2>
-          <p className="max-w-xl text-[15.5px] leading-relaxed text-body">{HOME.ctaBody}</p>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink to="/rsvp" arrow>
-              Ver o meu convite
-            </ButtonLink>
-            <ButtonLink to="/presentes" variant="outline">
-              Lista de presentes
-            </ButtonLink>
+      <section id="recepcao" className="frame scroll-mt-24 border-t border-line px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="flex flex-col gap-5">
+            <SectionHeading title={HOME.venueTitle} body={HOME.venueBody} />
+            <p className="flex items-start gap-2 text-[14.5px] text-body">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-olive-ink" aria-hidden />
+              <span>
+                {EVENT.venue.name || 'Local a definir'} · {EVENT.venue.address}
+              </span>
+            </p>
+            <div>
+              <ButtonAnchor href={EVENT.mapsUrl} target="_blank" rel="noreferrer" variant="outline" arrow>
+                Ver no mapa
+              </ButtonAnchor>
+            </div>
           </div>
-          <p className="flex items-center gap-2 text-[13px] text-muted">
-            <CalendarHeart className="size-4" aria-hidden />
-            Confirme até {longDate(EVENT.rsvpBy)}
-          </p>
+          <Card tone="paper" className="flex flex-col gap-3 p-6 sm:p-7">
+            <span className="eyebrow">Cerimônia</span>
+            <p className="display text-[clamp(34px,4vw,46px)] leading-none text-ink">{EVENT.time}</p>
+            <p className="text-[15px] text-body">{longDate(EVENT.date)}</p>
+            <p className="text-[14px] text-muted">
+              {EVENT.venue.name || 'Local a definir'} · {EVENT.venue.address}
+            </p>
+          </Card>
+        </div>
+      </section>
+
+      <section className="frame border-t border-line bg-paper px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
+        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+          <span className="eyebrow">Com carinho</span>
+          <h2 className="display text-[clamp(38px,3.8vw,56px)] text-olive-ink">{HOME.giftsTitle}</h2>
+          <p className="max-w-xl text-[15px] leading-relaxed text-body">{HOME.giftsBody}</p>
+          <ButtonLink to="/presentes" arrow>
+            Ver a lista de presentes
+          </ButtonLink>
         </div>
       </section>
     </>
