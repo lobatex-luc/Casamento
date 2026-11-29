@@ -6,12 +6,12 @@ import { Card } from '../components/Card'
 import { Carousel } from '../components/Carousel'
 import { Countdown } from '../components/Countdown'
 import { Field, Input } from '../components/Field'
+import { HeroSlides } from '../components/HeroSlides'
 import { Marquee } from '../components/Marquee'
 import { Monogram } from '../components/Monogram'
 import { Photo } from '../components/Photo'
 import { SectionHeading } from '../components/SectionHeading'
 import { Sprig } from '../components/Sprig'
-import { TiltPhoto } from '../components/TiltPhoto'
 import { COUPLE, COUPLE_PHOTOS, EVENT, FEED, HOME, WHATSAPP } from '../data'
 import { longDate } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -118,9 +118,14 @@ export function Home() {
               </ButtonLink>
             </div>
           </div>
-          <TiltPhoto src={COUPLE_PHOTOS.hero} alt="Lucas e Mayara" tilt={-5} className="mx-auto w-[86%] max-w-sm sm:w-full lg:max-w-md" priority>
-            <Monogram />
-          </TiltPhoto>
+          <div className="flex flex-col items-center gap-8 sm:gap-10">
+            <Monogram className="animate-rise" />
+            <HeroSlides
+              slides={COUPLE_PHOTOS.gallery}
+              tilt={-5}
+              className="w-[86%] max-w-sm sm:w-full lg:max-w-md"
+            />
+          </div>
         </div>
       </section>
 
