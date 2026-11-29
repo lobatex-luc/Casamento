@@ -22,6 +22,9 @@
   --color-body: #3a3a36;
   --color-muted: #5c5c57;
   --color-faint: #76766f;
+  --color-olive: #8fa37c;
+  --color-olive-soft: #e6ebdf;
+  --color-olive-ink: #536a43;
   --color-mustard: #d9a90a;
   --color-mustard-soft: #f4e6b4;
   --color-mustard-ink: #765a00;
@@ -117,7 +120,7 @@
     text-wrap: balance;
   }
   ::selection {
-    background: var(--color-mustard-soft);
+    background: var(--color-olive-soft);
     color: var(--color-ink);
   }
   button, input, select, textarea {
@@ -158,7 +161,7 @@
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--color-muted);
+  color: var(--color-olive-ink);
 }
 
 @utility skeleton {
