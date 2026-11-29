@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { cx } from '../lib/cx'
 import { IconButton } from './Button'
@@ -7,14 +7,27 @@ import { Photo } from './Photo'
 
 type Slide = { src: string; alt: string }
 
-/** Carrossel de fotos com setas, miniaturas embaixo e deslize no celular. */
-export function Carousel({ slides }: { slides: Slide[] }) {
+/** Carrossel de fotos que passa sozinho, com setas, miniaturas embaixo e deslize no celular. */
+export function Carousel({ slides, interval = 4500 }: { slides: Slide[]; interval?: number }) {
   const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
   const startX = useRef<number | null>(null)
   const move = (step: number) => setIndex((current) => (current + step + slides.length) % slides.length)
 
+  useEffect(() => {
+    if (slides.length < 2 || paused) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % slides.length), interval)
+    return () => window.clearInterval(timer)
+  }, [index, paused, interval, slides.length])
+
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3">
+    <div
+      className="flex w-full max-w-sm flex-col gap-3"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+    >
       <div
         className="relative overflow-hidden rounded-[var(--radius-md)] border border-line bg-canvas-2"
         onTouchStart={(event) => {

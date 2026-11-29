@@ -1,18 +1,19 @@
+import { cx } from '../lib/cx'
 import { Sprig } from './Sprig'
 
-/** Monograma branco sobre a foto do casal: L·M no quadrado, nomes e a data. */
-export function Monogram() {
+/** Monograma do casal: L·M no quadrado, os nomes e a data. */
+export function Monogram({ className }: { className?: string }) {
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-hidden rounded-[6px] bg-scrim/35 px-4 text-center text-white">
-      <div className="relative flex size-[164px] items-center justify-center border border-white/80 sm:size-[196px]">
+    <div className={cx('flex flex-col items-center gap-2.5 text-center text-olive-ink', className)}>
+      <div className="relative flex size-[118px] items-center justify-center border border-olive-ink/55 sm:size-[132px]">
         <Sprig
           orientation="vertical"
-          className="absolute top-1/2 -left-7 h-[140%] w-8 -translate-y-1/2 -rotate-6 text-white/90"
+          className="absolute top-1/2 -left-5 h-[130%] w-6 -translate-y-1/2 -rotate-6 text-olive"
         />
-        <span className="display text-[58px] leading-none tracking-[0.02em] sm:text-[70px]">L·M</span>
+        <span className="display text-[42px] leading-none tracking-[0.02em] sm:text-[46px]">L·M</span>
       </div>
-      <p className="text-[10px] tracking-[0.38em] uppercase sm:text-[11px]">Lucas e Mayara</p>
-      <p className="text-[12px] tracking-[0.42em] sm:text-[13px]">10 | 09 | 2027</p>
+      <p className="text-[9.5px] tracking-[0.34em] uppercase">Lucas e Mayara</p>
+      <p className="text-[11px] tracking-[0.38em]">10 | 09 | 2027</p>
     </div>
   )
 }
