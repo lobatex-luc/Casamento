@@ -13,12 +13,10 @@ export const COUPLE = {
 export const EVENT = {
   date: '2027-09-10',
   time: '10h00',
-  city: 'Itu, SP',
-  // Nome do local: preencha quando estiver definido. Enquanto estiver vazio,
-  // o site mostra "Local a definir".
+  city: 'Ananindeua, PA',
   venue: {
-    name: '',
-    address: 'Itu, SP',
+    name: 'Bougainville Espaço',
+    address: 'R. Primeira Rural, 36 · Distrito Industrial, Ananindeua, PA',
   },
   mapsUrl: 'https://maps.app.goo.gl/Cd88aXV8dk4W2aKn7?g_st=iw',
 }
@@ -44,7 +42,7 @@ export const MENU = [
   { label: 'O convite', to: '/', note: 'O começo de tudo' },
   { label: 'O casal', to: '/#o-casal', note: 'Nossa história' },
   { label: 'Confirmação de presença', to: '/#confirmar', note: 'Pelo WhatsApp' },
-  { label: 'Recepção', to: '/#recepcao', note: 'Itu, SP · 10h' },
+  { label: 'Recepção', to: '/#recepcao', note: 'Bougainville Espaço · 10h' },
   { label: 'O dia', to: '/detalhes', note: 'Horários e como chegar' },
   { label: 'Presentes', to: '/presentes', note: 'Lista e cota da lua de mel' },
 ]
@@ -69,7 +67,8 @@ export const HOME = {
     'Será um dia simples, verdadeiro e cheio de significado para nós.',
   ],
   venueTitle: 'Recepção',
-  venueBody: 'O casal convida para a cerimônia no dia 10 de setembro de 2027, às 10h, em Itu, SP.',
+  venueBody:
+    'O casal convida para a cerimônia no dia 10 de setembro de 2027, às 10h, no Bougainville Espaço, em Ananindeua, PA.',
   rsvpTitle: 'Confirme sua presença',
   rsvpBody: 'Escreva o nome do convite e quantas pessoas vêm. A confirmação abre no WhatsApp, já com a mensagem pronta.',
   giftsTitle: 'Lista de presentes',
@@ -79,7 +78,7 @@ export const HOME = {
 export const DETAILS = {
   eyebrow: 'O grande dia',
   title: '10 de setembro de 2027',
-  body: 'A cerimônia começa às 10h, em Itu, SP. Chegue com um pouco de antecedência para se acomodar com calma.',
+  body: 'A cerimônia começa às 10h, no Bougainville Espaço, em Ananindeua, PA. Chegue com um pouco de antecedência para se acomodar com calma.',
   scheduleTitle: 'A ordem do dia',
   schedule: [
     { time: '09h30', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
@@ -93,7 +92,7 @@ export const DETAILS = {
   info: [
     { icon: 'shirt' as const, title: 'Traje', body: 'Esporte fino. Como a celebração é durante o dia, roupas leves e confortáveis funcionam bem.' },
     { icon: 'baby' as const, title: 'Crianças', body: 'Filhos são bem-vindos. Se o seu convite tiver lugares para eles, já estão contados.' },
-    { icon: 'car' as const, title: 'Como chegar', body: 'O local fica em Itu, no interior de São Paulo. Se precisar de carona ou de transporte, fale com a gente.' },
+    { icon: 'car' as const, title: 'Como chegar', body: 'O Bougainville Espaço fica na R. Primeira Rural, 36, Distrito Industrial, em Ananindeua, na região metropolitana de Belém. Se precisar de carona ou de transporte, fale com a gente.' },
     { icon: 'bed' as const, title: 'Hospedagem', body: 'Ainda estamos fechando as dicas de onde ficar. Se precisar de ajuda para escolher, fale com a gente.' },
   ],
   faqTitle: 'Perguntas que sempre chegam',
@@ -107,7 +106,7 @@ export const DETAILS = {
 
 export const FEED = {
   kicker: 'Lucas & Mayara',
-  ribbon: '10 de setembro de 2027 · Itu, SP',
+  ribbon: '10 de setembro de 2027 · Bougainville Espaço · Ananindeua, PA',
 }
 
 const couplePhoto = (file: string) => `${import.meta.env.BASE_URL}images/casal/${file}`
@@ -223,7 +222,7 @@ export const GIFTS_COPY = {
 }
 
 export const FOOTER = {
-  blurb: 'Lucas e Mayara se casam em 10 de setembro de 2027, em Itu. Este site é o convite, a confirmação e a lista de presentes.',
+  blurb: 'Lucas e Mayara se casam em 10 de setembro de 2027, no Bougainville Espaço, em Ananindeua. Este site é o convite, a confirmação e a lista de presentes.',
   columns: [
     { title: 'O casamento', links: [{ label: 'O convite', to: '/' }, { label: 'O casal', to: '/#o-casal' }, { label: 'O dia', to: '/detalhes' }] },
     { title: 'Para os convidados', links: [{ label: 'Confirmar presença', to: '/#confirmar' }, { label: 'Presentes', to: '/presentes' }] },
