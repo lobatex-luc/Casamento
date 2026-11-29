@@ -11,8 +11,8 @@ const base =
   'round relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium transition-[background-color,color,border-color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-soft)] pressed:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45'
 
 const variants: Record<ButtonVariant, string> = {
-  ink: 'bg-ink text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] hov:bg-ink-2 hov:shadow-[0_8px_20px_-10px_rgb(29_29_27/0.6)] pressed:bg-black',
-  outline: 'border border-ink/70 bg-transparent text-ink hov:bg-ink hov:text-white pressed:bg-black pressed:text-white',
+  ink: 'bg-olive-ink text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] hov:bg-olive-ink/90 hov:shadow-[0_8px_20px_-10px_rgb(83_106_67/0.6)] pressed:bg-olive-ink',
+  outline: 'border border-olive-ink/70 bg-transparent text-olive-ink hov:bg-olive-ink hov:text-white pressed:bg-olive-ink pressed:text-white',
   light: 'bg-white text-ink shadow-[0_6px_20px_-10px_rgb(0_0_0/0.35)] hov:bg-paper pressed:bg-canvas-2',
   ghost: 'text-ink hov:bg-ink/[0.06] pressed:bg-ink/10',
   danger: 'border border-danger/40 bg-transparent text-danger hov:bg-danger hov:text-white pressed:bg-danger pressed:text-white',
@@ -76,7 +76,7 @@ export function ButtonAnchor({ variant = 'ink', size = 'md', icon, iconRight, ar
 
 const iconTones = {
   outline: 'border border-ink/70 text-ink hov:bg-ink hov:text-white pressed:bg-black pressed:text-white',
-  ink: 'bg-ink text-white hov:bg-ink-2 pressed:bg-black',
+  ink: 'bg-olive-ink text-white hov:bg-olive-ink/90 pressed:bg-olive-ink',
   light: 'bg-white/90 text-ink shadow-sm backdrop-blur hov:bg-white',
   bare: 'text-current hov:bg-current/10',
 }

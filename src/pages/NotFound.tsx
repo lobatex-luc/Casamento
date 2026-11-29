@@ -15,7 +15,7 @@ export function NotFound() {
         <ButtonLink to="/" arrow>
           Voltar ao convite
         </ButtonLink>
-        <ButtonLink to="/rsvp" variant="outline">
+        <ButtonLink to="/#confirmar" variant="outline">
           Confirmar presença
         </ButtonLink>
       </div>

@@ -15,14 +15,11 @@ export function Footer() {
             <div className="text-[14px] text-body">
               <p>{longDate(EVENT.date)}</p>
               <p>
-                {EVENT.reception.place} · {EVENT.city}
+                {EVENT.venue.name || 'Local a definir'} · {EVENT.city}
               </p>
               <p className="mt-1 flex flex-wrap gap-x-5">
-                <a className="text-link inline-flex min-h-10 items-center" href={`mailto:${COUPLE.email}`}>
-                  {COUPLE.email}
-                </a>
-                <a className="text-link inline-flex min-h-10 items-center" href={`https://wa.me/${COUPLE.whatsapp.replace(/\D/g, '')}`}>
-                  WhatsApp
+                <a className="text-link inline-flex min-h-10 items-center" href={`https://wa.me/${COUPLE.whatsapp}`} target="_blank" rel="noreferrer">
+                  WhatsApp {COUPLE.whatsappLabel}
                 </a>
               </p>
             </div>
@@ -45,7 +42,7 @@ export function Footer() {
           </div>
         </div>
         <p className="py-6 text-[13px] text-muted">
-          © {new Date().getFullYear()} {COUPLE.a} &amp; {COUPLE.b}. As fotos deste site são imagens de apoio.
+          © {new Date().getFullYear()} {COUPLE.a} &amp; {COUPLE.b}.
         </p>
       </div>
     </footer>

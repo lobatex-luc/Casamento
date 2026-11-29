@@ -9,7 +9,6 @@ import { Detalhes } from './pages/Detalhes'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 import { Presentes } from './pages/Presentes'
-import { Rsvp } from './pages/Rsvp'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -40,7 +39,6 @@ function Pages() {
         <Routes location={location}>
           <Route index element={<Home />} />
           <Route path="detalhes" element={<Detalhes />} />
-          <Route path="rsvp" element={<Rsvp />} />
           <Route path="presentes" element={<Presentes />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -62,7 +60,6 @@ export function App() {
           </a>
           <div className="flex min-h-svh flex-col">
             <Nav />
-            {isPages && <p role="status" className="bg-paper px-5 py-3 text-center text-sm text-ink">Versão de visualização: confirmações de presença e pagamentos ainda não estão ativos.</p>}
             <Pages />
             <Footer />
           </div>
