@@ -1,7 +1,7 @@
 // Todo o texto e os dados do convite de Lucas e Mayara vivem aqui. Mude os
 // nomes, a data, o local, os convidados e os presentes nesta única file.
 import { longDate } from './lib/format'
-import { IMAGES } from './lib/images'
+import { IMAGES, imageUrl } from './lib/images'
 
 export const COUPLE = {
   a: 'Lucas',
@@ -111,7 +111,7 @@ export const FEED = {
   ribbon: `${EVENT_DATE_LABEL} · ${EVENT.venue.name} · ${EVENT.city}`,
 }
 
-const couplePhoto = (file: string) => `${import.meta.env.BASE_URL}images/casal/${file}`
+const couplePhoto = (file: string) => imageUrl(`casal/${file}`)
 
 // Fotos reais do casal, baixadas do site do Casar.com para dentro do projeto.
 export const COUPLE_PHOTOS = {
@@ -203,7 +203,7 @@ export const GIFTS: Gift[] = [
   { id: '182588413', name: 'Travesseiro para não ficarem brigando por um só', price: 72, note: '' },
 ].map((gift) => ({
   ...gift,
-  image: `${import.meta.env.BASE_URL}images/presentes/${gift.id}.webp`,
+  image: imageUrl(`presentes/${gift.id}.webp`),
 }))
 
 export const FUND = {
