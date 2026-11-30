@@ -37,6 +37,9 @@ function savePayment(payment: PaymentAttempt | null) {
 }
 
 function readPayment(params: URLSearchParams): PaymentAttempt | null {
+  const orderId = params.get('order_id')
+  const reference = params.get('external_reference')
+  if (orderId && reference) return { orderId, reference }
   try {
     const saved = JSON.parse(sessionStorage.getItem(PAYMENT_KEY) ?? 'null') as Partial<PaymentAttempt> | null
     if (typeof saved?.orderId === 'string' && typeof saved.reference === 'string') {
@@ -45,9 +48,7 @@ function readPayment(params: URLSearchParams): PaymentAttempt | null {
   } catch {
     // Storage can be unavailable in a private browsing session.
   }
-  const orderId = params.get('order_id')
-  const reference = params.get('external_reference')
-  return orderId && reference ? { orderId, reference } : null
+  return null
 }
 
 export function Presentes() {
@@ -109,6 +110,7 @@ export function Presentes() {
     if (params.has('mercado_pago')) {
       const payment = readPayment(params)
       if (payment) {
+        savePayment(payment)
         setPendingPayment(payment)
         void checkPayment(payment)
       } else {
@@ -220,9 +222,18 @@ export function Presentes() {
           <div className={`flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-sm)] px-4 py-3 text-[14px] ${noticeStyles[notice.tone]}`}>
             <p role="status">{notice.text}</p>
             {pendingPayment && (
-              <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void checkPayment(pendingPayment)}>
-                Consultar pagamento
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void checkPayment(pendingPayment)}>
+                  Consultar pagamento
+                </Button>
+                <Button size="sm" variant="ghost" disabled={busy !== null} onClick={() => {
+                  savePayment(null)
+                  setPendingPayment(null)
+                  setNotice({ tone: 'info', text: 'Consulta encerrada neste navegador. Isso não cancela a cobrança. Não pague novamente se já realizou o pagamento.' })
+                }}>
+                  Encerrar consulta
+                </Button>
+              </div>
             )}
           </div>
         )}
