@@ -126,26 +126,6 @@ export const COUPLE_PHOTOS = {
   ],
 }
 
-// ---- Convidados ------------------------------------------------------------
-// Substitua por seus convidados. `code` é o que vai no link pessoal
-// (/rsvp?convite=LM-4K2P) e `seats` é quantas pessoas esse convite cobre.
-export type Guest = { id: string; name: string; code: string; seats: number }
-
-export const GUESTS: Guest[] = [
-  { id: 'g1', name: 'Ana Beatriz Souza', code: 'LM-4K2P', seats: 2 },
-  { id: 'g2', name: 'Carlos Alberto Souza', code: 'LM-9D7T', seats: 2 },
-  { id: 'g3', name: 'Fernanda Lima Rocha', code: 'LM-2M8X', seats: 1 },
-  { id: 'g4', name: 'Rodrigo Rocha', code: 'LM-6B3N', seats: 2 },
-  { id: 'g5', name: 'Juliana Prado', code: 'LM-1A5S', seats: 4 },
-  { id: 'g6', name: 'Marcos Prado', code: 'LM-8H2V', seats: 1 },
-  { id: 'g7', name: 'Patrícia Nogueira', code: 'LM-3C9J', seats: 2 },
-  { id: 'g8', name: 'Thiago Nogueira', code: 'LM-5E1R', seats: 2 },
-  { id: 'g9', name: 'Beatriz Almeida', code: 'LM-7T4W', seats: 1 },
-  { id: 'g10', name: 'Maria Aparecida Almeida', code: 'LM-2Y6K', seats: 2 },
-  { id: 'g11', name: 'Paulo e Marli Ferreira', code: 'LM-6N8L', seats: 2 },
-  { id: 'g12', name: 'Pedro Henrique Dias', code: 'LM-9F3Q', seats: 1 },
-]
-
 // ---- Presentes -------------------------------------------------------------
 export type Gift = { id: string; name: string; price: number; note: string; image: string }
 
@@ -219,11 +199,10 @@ export const GIFTS_COPY = {
   title: 'Presentes',
   body: 'Devido à mudança para outro estado, não poderemos receber presentes físicos. Pensando nisso, disponibilizamos com carinho uma lista de presentes em formato de contribuição: os itens são simbólicos e o valor escolhido chega para a gente em dinheiro, ajudando a montar o nosso novo lar. Contribua com o que couber no bolso — a sua presença já é o presente maior.',
   fundNote: 'Pode dividir um presente com outras pessoas ou deixar com a gente como usar.',
-  thanks: 'Obrigado! O pagamento passou e o seu presente está marcado abaixo.',
   cancelled: 'Você fechou a página de pagamento antes de pagar. Nada foi cobrado.',
   given: 'Presenteado',
   listTitle: 'A lista',
-  listNote: 'Os itens são ilustrativos e o casal recebe o valor escolhido. Você pode escolher até três presentes por compra.',
+  listNote: 'Os itens são ilustrativos. O casal recebe o valor do presente escolhido.',
 }
 
 export const FOOTER = {

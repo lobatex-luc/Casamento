@@ -2,25 +2,29 @@ export type ApiResult<T = unknown> =
   | { ok: true; data: T }
   | { ok: false; error: string; fieldErrors?: Record<string, string> }
 
-/** POST JSON to an API route and normalise the response. */
-export async function postJson<T = unknown>(url: string, body: unknown): Promise<ApiResult<T>> {
-  if (import.meta.env.MODE === 'pages') return { ok: false, error: 'Esta é uma versão de visualização. O envio ainda não está ativo.' }
+const apiOrigin = import.meta.env.MODE === 'pages' ? 'https://casamento-lucas-e-mayara.netlify.app' : ''
+
+async function requestJson<T>(path: string, options?: RequestInit): Promise<ApiResult<T>> {
   try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    })
+    const res = await fetch(apiOrigin + path, options)
     const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
     if (!res.ok) {
       return {
         ok: false,
-        error: typeof json.error === 'string' ? json.error : 'Something went wrong. Please try again.',
+        error: typeof json.error === 'string' ? json.error : 'Não foi possível concluir agora. Tente novamente.',
         fieldErrors: (json.fieldErrors as Record<string, string>) ?? undefined,
       }
     }
     return { ok: true, data: json as T }
   } catch {
-    return { ok: false, error: 'We could not reach the server. Check your connection and try again.' }
+    return { ok: false, error: 'Não foi possível acessar o servidor. Confira sua conexão e tente novamente.' }
   }
 }
+
+export const getJson = <T>(path: string) => requestJson<T>(path)
+
+export const postJson = <T = unknown>(path: string, body: unknown) => requestJson<T>(path, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+})

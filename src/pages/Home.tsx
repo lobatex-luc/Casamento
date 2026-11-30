@@ -1,10 +1,11 @@
 import { MapPin } from 'lucide-react'
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 
 import { Button, ButtonAnchor, ButtonLink } from '../components/Button'
 import { Card } from '../components/Card'
 import { Carousel } from '../components/Carousel'
 import { Countdown } from '../components/Countdown'
+import { FamilyConfirm } from '../components/FamilyConfirm'
 import { Field, Input } from '../components/Field'
 import { HeroSlides } from '../components/HeroSlides'
 import { Marquee } from '../components/Marquee'
@@ -13,6 +14,7 @@ import { Photo } from '../components/Photo'
 import { SectionHeading } from '../components/SectionHeading'
 import { Sprig } from '../components/Sprig'
 import { COUPLE, COUPLE_PHOTOS, EVENT, EVENT_DATE_LABEL, FEED, HOME, WHATSAPP } from '../data'
+import { getJson } from '../lib/api'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 /** Deixa em negrito os trechos entre ** do texto. */
@@ -29,9 +31,16 @@ function withBold(text: string): ReactNode[] {
 }
 
 function Confirm() {
+  const [hasInvitations, setHasInvitations] = useState(false)
   const [name, setName] = useState('')
   const [people, setPeople] = useState('2')
   const [errors, setErrors] = useState<{ name?: string; people?: string }>({})
+
+  useEffect(() => {
+    void getJson<{ invitations: boolean }>('/api/site/features').then(result => {
+      if (result.ok) setHasInvitations(result.data.invitations)
+    })
+  }, [])
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -47,9 +56,9 @@ function Confirm() {
   return (
     <section id="confirmar" className="frame scroll-mt-24 border-t border-line bg-paper px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        <SectionHeading align="center" title={HOME.rsvpTitle} body={HOME.rsvpBody} />
+        <SectionHeading align="center" title={HOME.rsvpTitle} body={hasInvitations ? 'Digite seu nome completo e o código do convite para abrir a lista da sua família.' : HOME.rsvpBody} />
         <Card tone="white" className="p-6 sm:p-8">
-          <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
+          {hasInvitations ? <FamilyConfirm /> : <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
             <Field label="Nome do convite" hint="Ex.: Tia Ana e Família" error={errors.name}>
               <Input
                 autoComplete="name"
@@ -80,7 +89,7 @@ function Confirm() {
                 .
               </p>
             </div>
-          </form>
+          </form>}
         </Card>
       </div>
     </section>
