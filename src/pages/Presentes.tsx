@@ -17,7 +17,39 @@ import { brl } from '../lib/format'
 import { useLocalState } from '../lib/store'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
-type Notice = { tone: 'ok' | 'error'; text: string }
+type Notice = { tone: 'ok' | 'error' | 'info'; text: string }
+type TestPayment = { orderId: string; reference: string }
+type TestPaymentStatus = { status: 'paid' | 'pending' | 'failed'; giftId?: string }
+
+const TEST_PAYMENT_KEY = 'lucasemayara:mercado-pago-test'
+const noticeStyles = {
+  ok: 'bg-success-soft text-success',
+  error: 'bg-danger-soft text-danger',
+  info: 'bg-paper text-body',
+} as const
+
+function saveTestPayment(payment: TestPayment | null) {
+  try {
+    if (payment) sessionStorage.setItem(TEST_PAYMENT_KEY, JSON.stringify(payment))
+    else sessionStorage.removeItem(TEST_PAYMENT_KEY)
+  } catch {
+    // The checkout can still supply the order ID and reference in its return URL.
+  }
+}
+
+function readTestPayment(params: URLSearchParams): TestPayment | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(TEST_PAYMENT_KEY) ?? 'null') as Partial<TestPayment> | null
+    if (typeof saved?.orderId === 'string' && typeof saved.reference === 'string') {
+      return { orderId: saved.orderId, reference: saved.reference }
+    }
+  } catch {
+    // Storage can be unavailable in a private browsing session.
+  }
+  const orderId = params.get('order_id')
+  const reference = params.get('external_reference')
+  return orderId && reference ? { orderId, reference } : null
+}
 
 export function Presentes() {
   useDocumentTitle('Presentes')
@@ -27,30 +59,67 @@ export function Presentes() {
   const [busy, setBusy] = useState<string | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [amount, setAmount] = useState(String(FUND.presets[1]))
+  const [testPayment, setTestPayment] = useState<TestPayment | null>(null)
+
+  const markGiven = (gift?: string | null) => {
+    if (gift && GIFTS.some((g) => g.id === gift)) setGiven((list) => (list.includes(gift) ? list : [...list, gift]))
+  }
+
+  const checkTestPayment = async (payment: TestPayment) => {
+    setBusy('status')
+    setNotice({ tone: 'info', text: 'Consultando o pagamento de teste no Mercado Pago…' })
+    const res = await postJson<TestPaymentStatus>('/api/gifts/status', payment)
+    setBusy(null)
+    if (!res.ok) {
+      setNotice({ tone: 'error', text: res.error })
+      return
+    }
+    if (res.data.status === 'pending') {
+      setNotice({ tone: 'info', text: 'O pagamento de teste está pendente. Você pode consultar novamente.' })
+      return
+    }
+    saveTestPayment(null)
+    setTestPayment(null)
+    if (res.data.status === 'paid') {
+      markGiven(res.data.giftId)
+      setNotice({ tone: 'ok', text: 'Pagamento de teste confirmado pelo Mercado Pago.' })
+    } else {
+      setNotice({ tone: 'error', text: 'O pagamento de teste não foi concluído.' })
+    }
+  }
 
   useEffect(() => {
-    const gift = params.get('gift')
-    if (params.get('thanks')) {
+    if (params.has('mercado_pago')) {
+      const payment = readTestPayment(params)
+      if (payment) {
+        setTestPayment(payment)
+        void checkTestPayment(payment)
+      } else {
+        setNotice({ tone: 'error', text: 'Não encontramos a referência deste pagamento de teste.' })
+      }
+    } else if (params.get('thanks')) {
       toast(GIFTS_COPY.thanks)
-      if (gift && GIFTS.some((g) => g.id === gift)) setGiven((list) => (list.includes(gift) ? list : [...list, gift]))
+      markGiven(params.get('gift'))
     } else if (params.get('cancelled')) {
       setNotice({ tone: 'error', text: GIFTS_COPY.cancelled })
     }
     if (params.toString()) setParams({}, { replace: true })
-    // Roda uma vez, no retorno do Stripe.
+    // Roda uma vez, ao voltar do checkout.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const pay = async (payload: { gift?: string; fund?: boolean; amount?: number }, key: string) => {
     setBusy(key)
     setNotice(null)
-    const res = await postJson<{ url: string }>('/api/gifts/checkout', payload)
+    const res = await postJson<{ url: string; orderId?: string; reference?: string }>('/api/gifts/checkout', payload)
     if (!res.ok) {
       setBusy(null)
       setNotice({ tone: 'error', text: res.error })
       return
     }
-    window.location.assign(res.data.url)
+    const { url, orderId, reference } = res.data
+    if (orderId && reference) saveTestPayment({ orderId, reference })
+    window.location.assign(url)
   }
 
   return (
@@ -90,9 +159,14 @@ export function Presentes() {
         </Card>
 
         {notice && (
-          <p role="status" className={notice.tone === 'error' ? 'rounded-[var(--radius-sm)] bg-danger-soft px-4 py-3 text-[14px] text-danger' : 'rounded-[var(--radius-sm)] bg-success-soft px-4 py-3 text-[14px] text-success'}>
-            {notice.text}
-          </p>
+          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-sm)] px-4 py-3 text-[14px] ${noticeStyles[notice.tone]}`}>
+            <p role="status">{notice.text}</p>
+            {testPayment && (
+              <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => void checkTestPayment(testPayment)}>
+                Consultar pagamento
+              </Button>
+            )}
+          </div>
         )}
 
         <div className="flex flex-col gap-6">
