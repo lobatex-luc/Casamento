@@ -9,6 +9,7 @@ import { Chip } from '../components/Chip'
 import { Field, Input } from '../components/Field'
 import { PageHero } from '../components/PageHero'
 import { Photo } from '../components/Photo'
+import { Sprig } from '../components/Sprig'
 import { useToast } from '../components/Toast'
 import { FUND, GIFTS, GIFTS_COPY } from '../data'
 import { postJson } from '../lib/api'
@@ -54,7 +55,7 @@ export function Presentes() {
 
   return (
     <>
-      <PageHero eyebrow={GIFTS_COPY.eyebrow} title={GIFTS_COPY.title} body={GIFTS_COPY.body} />
+      <PageHero eyebrow={GIFTS_COPY.eyebrow} title={GIFTS_COPY.title} decoration={<Sprig />} body={GIFTS_COPY.body} />
 
       <div className="frame flex flex-col gap-12 px-5 py-12 sm:px-10 lg:px-20 lg:py-16">
         <Card tone="paper" className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">

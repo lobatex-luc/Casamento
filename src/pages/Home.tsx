@@ -90,26 +90,25 @@ function Confirm() {
 
 export function Home() {
   useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · 10 de setembro de 2027`)
+  const [year, month, day] = EVENT.date.split('-')
 
   return (
     <>
       <section className="frame px-5 pt-10 pb-12 sm:px-10 lg:px-20 lg:pt-14 lg:pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col items-center gap-5 text-center">
             <p className="eyebrow animate-rise">{HOME.kicker}</p>
-            <h1 className="display animate-rise text-[clamp(58px,9vw,124px)] leading-[0.9] tracking-[-0.02em] text-ink">
-              {COUPLE.a} <span className="mx-[0.06em] italic">&amp;</span>
-              <br />
-              {COUPLE.b}
+            <Monogram />
+            <h1 className="animate-rise font-[Raleway,sans-serif] text-[clamp(25px,8.6vw,36px)] leading-tight tracking-[0.06em] text-ink uppercase">
+              {COUPLE.a} e {COUPLE.b}
             </h1>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-muted">
-              <span>{longDate(EVENT.date)}</span>
-              <span aria-hidden className="text-line">
-                ·
-              </span>
-              <span>{EVENT.city}</span>
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col items-center gap-1 text-muted">
+              <time dateTime={EVENT.date} className="font-[Lato,sans-serif] text-xl font-bold tracking-[0.1em] text-ink sm:text-2xl">
+                {day} <span aria-hidden className="mx-2">|</span> {month} <span aria-hidden className="mx-2">|</span> {year}
+              </time>
+              <p className="text-[15px]">{EVENT.city}</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <ButtonLink to="/#confirmar" arrow>
                 Confirmar presença
               </ButtonLink>
@@ -118,12 +117,7 @@ export function Home() {
               </ButtonLink>
             </div>
           </div>
-          <div className="relative flex w-[86%] max-w-sm flex-col items-center sm:w-full lg:max-w-md">
-            <HeroSlides slides={COUPLE_PHOTOS.gallery} tilt={-5} className="w-full" />
-            <div className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-              <Monogram tone="light" />
-            </div>
-          </div>
+          <HeroSlides slides={COUPLE_PHOTOS.gallery} tilt={-5} className="mx-auto w-[86%] max-w-sm sm:w-full lg:max-w-md" />
         </div>
       </section>
 
@@ -144,7 +138,7 @@ export function Home() {
       </section>
 
       <section id="o-casal" className="frame flex scroll-mt-24 flex-col items-center gap-8 border-t border-line px-5 py-14 text-center sm:px-10 lg:px-20 lg:py-20">
-        <Sprig className="h-10 w-40 text-olive" />
+        <Sprig />
         <SectionHeading align="center" title={HOME.storyTitle} />
         <div className="flex items-start justify-center gap-8 sm:gap-12">
           <figure className="flex flex-col items-center gap-3">
@@ -164,7 +158,7 @@ export function Home() {
           ))}
         </div>
         <Carousel slides={COUPLE_PHOTOS.gallery} />
-        <Sprig className="h-10 w-40 rotate-180 text-olive" />
+        <Sprig className="rotate-180" />
       </section>
 
       <Confirm />
@@ -199,6 +193,7 @@ export function Home() {
       <section className="frame border-t border-line bg-paper px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
           <span className="eyebrow">Com carinho</span>
+          <Sprig />
           <h2 className="display text-[clamp(38px,3.8vw,56px)] text-olive-ink">{HOME.giftsTitle}</h2>
           <p className="max-w-xl text-[15px] leading-relaxed text-body">{HOME.giftsBody}</p>
           <ButtonLink to="/presentes" arrow>
