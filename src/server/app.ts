@@ -65,7 +65,8 @@ app.get('/api/site/features', async (c) => {
   c.header('Cache-Control', 'no-store')
   const roster = await readRoster().catch(() => null)
   const checkout = mercadoPago(c.env)
-  return c.json({ invitations: !!roster, checkout: !!checkout || !!c.env.STRIPE_SECRET_KEY, mode: checkout?.mode })
+  const ready = checkout ? checkout.mode === 'teste' || !!c.env.MERCADO_PAGO_WEBHOOK_SECRET?.trim() : !!c.env.STRIPE_SECRET_KEY
+  return c.json({ invitations: !!roster, checkout: ready, mode: checkout?.mode })
 })
 
 app.post('/api/invitations/roster', async (c) => {
@@ -114,6 +115,9 @@ app.post('/api/gifts/checkout', async (c) => {
 
   const config = mercadoPago(c.env)
   if (config) {
+    if (config.mode === 'producao' && !c.env.MERCADO_PAGO_WEBHOOK_SECRET?.trim()) {
+      return c.json({ error: 'O recebimento de pagamentos está sendo configurado. Tente novamente mais tarde.' }, 503)
+    }
     try {
       if (gift && config.mode === 'producao' && (await receivedGifts()).includes(gift.id)) {
         return c.json({ error: 'Este presente já foi recebido.' }, 409)
