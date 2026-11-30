@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { Badge } from '../components/Badge'
@@ -72,21 +72,25 @@ export function Presentes() {
     })
   }, [])
 
+  const checking = useRef(false)
   const markGiven = (gift?: string | null) => {
     if (gift && GIFTS.some((g) => g.id === gift)) setGiven((list) => (list.includes(gift) ? list : [...list, gift]))
   }
 
   const checkPayment = async (payment: PaymentAttempt) => {
+    if (checking.current) return
+    checking.current = true
     setBusy('status')
     setNotice({ tone: 'info', text: 'Consultando o pagamento no Mercado Pago…' })
     const res = await postJson<PaymentStatus>('/api/gifts/status', payment)
+    checking.current = false
     setBusy(null)
     if (!res.ok) {
       setNotice({ tone: 'error', text: res.error })
       return
     }
     if (res.data.status === 'pending') {
-      setNotice({ tone: 'info', text: 'O pagamento está pendente. Você pode consultar novamente.' })
+      setNotice({ tone: 'info', text: 'O pagamento está pendente. Vamos consultar automaticamente; você também pode verificar agora.' })
       return
     }
     savePayment(null)
@@ -110,6 +114,10 @@ export function Presentes() {
       } else {
         setNotice({ tone: 'error', text: 'Não encontramos a referência deste pagamento.' })
       }
+    } else if (readPayment(params)) {
+      const payment = readPayment(params)!
+      setPendingPayment(payment)
+      void checkPayment(payment)
     } else if (params.get('thanks')) {
       setNotice({ tone: 'info', text: 'Você voltou do checkout. Consulte o comprovante no provedor para conferir a situação do pagamento.' })
     } else if (params.get('cancelled')) {
@@ -118,6 +126,33 @@ export function Presentes() {
     if (params.toString()) setParams({}, { replace: true })
     // Roda uma vez, ao voltar do checkout.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Consulta em segundo plano enquanto a página estiver aberta; não cria nova cobrança.
+  useEffect(() => {
+    if (!pendingPayment) return
+    let attempts = 0
+    const timer = window.setInterval(() => {
+      if (attempts >= 20) { window.clearInterval(timer); return }
+      if (document.visibilityState === 'visible' && !checking.current) {
+        attempts++
+        void checkPayment(pendingPayment)
+      }
+    }, 15000)
+    return () => window.clearInterval(timer)
+    // A referência identifica uma cobrança já criada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingPayment])
+
+  useEffect(() => {
+    const refresh = async () => {
+      if (document.visibilityState !== 'visible') return
+      const result = await getJson<{ giftIds: string[] }>('/api/gifts/received')
+      if (result.ok) setReceived(result.data.giftIds)
+    }
+    const timer = window.setInterval(() => void refresh(), 30000)
+    window.addEventListener('focus', refresh)
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh) }
   }, [])
 
   const pay = async (payload: { gift?: string; fund?: boolean; amount?: number }, key: string) => {
@@ -168,7 +203,7 @@ export function Presentes() {
               <Field label="Valor em reais" className="flex-1">
                 <Input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
               </Field>
-              <Button type="submit" loading={busy === 'fund'} disabled={checkoutReady !== true || (busy !== null && busy !== 'fund')}>
+              <Button type="submit" loading={busy === 'fund'} disabled={checkoutReady !== true || pendingPayment !== null || (busy !== null && busy !== 'fund')}>
                 {busy === 'fund' ? 'Abrindo' : 'Contribuir'}
               </Button>
             </div>
@@ -215,7 +250,7 @@ export function Presentes() {
                           <Check className="size-3.5" aria-hidden /> {GIFTS_COPY.given}
                         </Badge>
                       ) : (
-                        <Button variant="outline" size="sm" loading={busy === gift.id} disabled={checkoutReady !== true || (busy !== null && busy !== gift.id)} onClick={() => void pay({ gift: gift.id }, gift.id)} className="self-start">
+                        <Button variant="outline" size="sm" loading={busy === gift.id} disabled={checkoutReady !== true || pendingPayment !== null || (busy !== null && busy !== gift.id)} onClick={() => void pay({ gift: gift.id }, gift.id)} className="self-start">
                           {busy === gift.id ? 'Abrindo' : 'Dar este presente'}
                         </Button>
                       )}
