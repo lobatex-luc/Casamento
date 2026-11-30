@@ -120,6 +120,9 @@ export function Home() {
               <ButtonLink to="/#confirmar" arrow>
                 Confirmar presença
               </ButtonLink>
+              <ButtonLink to="/detalhes" variant="outline">
+                O Dia
+              </ButtonLink>
               <ButtonLink to="/presentes" variant="outline">
                 Presentes
               </ButtonLink>
