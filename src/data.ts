@@ -207,7 +207,7 @@ export const GIFTS: Gift[] = [
 }))
 
 export const FUND = {
-  title: 'Cota da lua de mel',
+  title: 'Quer ajudar na lua de mel?',
   body: 'Se preferir, contribua com o valor que quiser para a nossa lua de mel: as passagens, as pousadas e os almoços compridos.',
   min: 50,
   max: 5000,
