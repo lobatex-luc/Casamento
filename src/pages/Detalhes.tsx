@@ -57,9 +57,9 @@ export function Detalhes() {
 
         <section className="flex flex-col gap-8">
           <SectionHeading title={DETAILS.scheduleTitle} />
-          <ol className="grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
             {DETAILS.schedule.map((item) => (
-              <li key={item.time} className="flex flex-col gap-1 bg-canvas px-5 py-6">
+              <li key={item.time} className="flex flex-col gap-1 bg-canvas px-5 py-6 sm:last:col-span-2 lg:last:col-span-1">
                 <span className="font-sans text-[13px] text-olive-ink">{item.time}</span>
                 <h3 className="text-[16px] font-medium text-ink">{item.title}</h3>
                 <p className="text-[14px] leading-relaxed text-body">{item.note}</p>
