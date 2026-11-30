@@ -39,8 +39,8 @@ export function Nav() {
         </div>
         <div className="col-start-3 flex items-center justify-end gap-3 sm:gap-4">
           <span className="hidden xl:inline-flex">
-            <Link to="/#confirmar" className={cx(linkClass(isCurrent('/#confirmar')), 'underline underline-offset-4')}>
-              Confirmar
+            <Link to="/presentes" className={cx(linkClass(isCurrent('/presentes')), 'underline underline-offset-4')}>
+              Presentes
             </Link>
           </span>
           <span className="hidden sm:inline-flex">
