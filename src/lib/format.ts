@@ -1,8 +1,13 @@
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 export const brl = (n: number) => money.format(Math.round(n))
 
-export const longDate = (iso: string) =>
-  new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+export const longDate = (iso: string, includeWeekday = true) =>
+  new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', {
+    weekday: includeWeekday ? 'long' : undefined,
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 export const shortDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })
 
 export const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`

@@ -12,8 +12,7 @@ import { Monogram } from '../components/Monogram'
 import { Photo } from '../components/Photo'
 import { SectionHeading } from '../components/SectionHeading'
 import { Sprig } from '../components/Sprig'
-import { COUPLE, COUPLE_PHOTOS, EVENT, FEED, HOME, WHATSAPP } from '../data'
-import { longDate } from '../lib/format'
+import { COUPLE, COUPLE_PHOTOS, EVENT, EVENT_DATE_LABEL, FEED, HOME, WHATSAPP } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 /** Deixa em negrito os trechos entre ** do texto. */
@@ -89,7 +88,7 @@ function Confirm() {
 }
 
 export function Home() {
-  useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · 10 de setembro de 2027`)
+  useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · ${EVENT_DATE_LABEL}`)
   const [year, month, day] = EVENT.date.split('-')
 
   return (
@@ -180,21 +179,15 @@ export function Home() {
             </div>
           </div>
           <Card tone="paper" className="flex flex-col gap-3 p-6 sm:p-7">
-            <span className="eyebrow">Cerimônia</span>
-            <p className="display text-[clamp(34px,4vw,46px)] leading-none text-ink">{EVENT.time}</p>
-            <p className="text-[15px] text-body">{longDate(EVENT.date)}</p>
-            <p className="text-[14px] text-muted">
-              {EVENT.venue.name || 'Local a definir'} · {EVENT.venue.address}
-            </p>
+            <time dateTime={EVENT.time} className="display text-[clamp(34px,4vw,46px)] leading-none text-ink">{EVENT.time}</time>
           </Card>
         </div>
       </section>
 
       <section className="frame border-t border-line bg-paper px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
-          <span className="eyebrow">Com carinho</span>
           <Sprig />
-          <h2 className="display text-[clamp(38px,3.8vw,56px)] text-olive-ink">{HOME.giftsTitle}</h2>
+          <h2 className="display text-[clamp(38px,3.8vw,56px)] text-black">{HOME.giftsTitle}</h2>
           <p className="max-w-xl text-[15px] leading-relaxed text-body">{HOME.giftsBody}</p>
           <ButtonLink to="/presentes" arrow>
             Ver a lista de presentes

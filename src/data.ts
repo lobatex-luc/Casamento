@@ -1,5 +1,6 @@
 // Todo o texto e os dados do convite de Lucas e Mayara vivem aqui. Mude os
 // nomes, a data, o local, os convidados e os presentes nesta única file.
+import { longDate } from './lib/format'
 import { IMAGES } from './lib/images'
 
 export const COUPLE = {
@@ -9,10 +10,9 @@ export const COUPLE = {
   whatsappLabel: '(47) 92000-2728',
 }
 
-// Dados do casamento de Lucas e Mayara (10 de setembro de 2027).
 export const EVENT = {
-  date: '2027-09-10',
-  time: '10h00',
+  date: '2027-09-11',
+  time: '09:30',
   city: 'Ananindeua, PA',
   venue: {
     name: 'Bougainville Espaço',
@@ -21,12 +21,14 @@ export const EVENT = {
   mapsUrl: 'https://maps.app.goo.gl/Cd88aXV8dk4W2aKn7?g_st=iw',
 }
 
+export const EVENT_DATE_LABEL = longDate(EVENT.date, false)
+
 // Confirmação de presença pelo WhatsApp dos noivos.
 export const WHATSAPP = {
   number: COUPLE.whatsapp,
   label: COUPLE.whatsappLabel,
   message: (name: string, people: number) =>
-    `Olá! Confirmo minha presença no casamento de Lucas e Mayara, dia 10/09/2027. Nome do convite: ${name}. Quantidade de pessoas: ${people}.`,
+    `Olá! Confirmo minha presença no casamento de Lucas e Mayara, dia ${EVENT.date.split('-').reverse().join('/')}. Nome do convite: ${name}. Quantidade de pessoas: ${people}.`,
   url: (name: string, people: number) =>
     `https://wa.me/${COUPLE.whatsapp}?text=${encodeURIComponent(WHATSAPP.message(name, people))}`,
 }
@@ -42,7 +44,7 @@ export const MENU = [
   { label: 'O convite', to: '/', note: 'O começo de tudo' },
   { label: 'O casal', to: '/#o-casal', note: 'Nossa história' },
   { label: 'Confirmação de presença', to: '/#confirmar', note: 'Pelo WhatsApp' },
-  { label: 'Recepção', to: '/#recepcao', note: 'Bougainville Espaço · 10h' },
+  { label: 'Cerimônia', to: '/#recepcao', note: `${EVENT.venue.name} · ${EVENT.time}` },
   { label: 'O dia', to: '/detalhes', note: 'Horários e como chegar' },
   { label: 'Presentes', to: '/presentes', note: 'Lista e cota da lua de mel' },
 ]
@@ -66,9 +68,9 @@ export const HOME = {
     'Queremos celebrar esse momento ao lado de pessoas especiais, que fazem parte da nossa história.',
     'Será um dia simples, verdadeiro e cheio de significado para nós.',
   ],
-  venueTitle: 'Recepção',
+  venueTitle: 'Cerimônia',
   venueBody:
-    'O casal convida para a cerimônia no dia 10 de setembro de 2027, às 10h, no Bougainville Espaço, em Ananindeua, PA.',
+    `O casal convida para a cerimônia no dia ${EVENT_DATE_LABEL}, às ${EVENT.time}, no ${EVENT.venue.name}, em ${EVENT.city}.`,
   rsvpTitle: 'Confirme sua presença',
   rsvpBody: 'Escreva o nome do convite e quantas pessoas vêm. A confirmação abre no WhatsApp, já com a mensagem pronta.',
   giftsTitle: 'Lista de presentes',
@@ -77,12 +79,12 @@ export const HOME = {
 
 export const DETAILS = {
   eyebrow: 'O grande dia',
-  title: '10 de setembro de 2027',
-  body: 'A cerimônia começa às 10h, no Bougainville Espaço, em Ananindeua, PA. Chegue com um pouco de antecedência para se acomodar com calma.',
+  title: EVENT_DATE_LABEL,
+  body: `A cerimônia começa às ${EVENT.time}, no ${EVENT.venue.name}, em ${EVENT.city}. Chegue com um pouco de antecedência para se acomodar com calma.`,
   scheduleTitle: 'A ordem do dia',
   schedule: [
-    { time: '09h30', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
-    { time: '10h00', title: 'Cerimônia', note: 'Pedimos que os celulares fiquem guardados durante a cerimônia.' },
+    { time: '09:00', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
+    { time: EVENT.time, title: 'Cerimônia', note: 'Pedimos que os celulares fiquem guardados durante a cerimônia.' },
     { time: '11h00', title: 'Coquetel', note: 'Petiscos, drinks e a foto que a gente vai querer ter de todo mundo.' },
     { time: '13h00', title: 'Almoço', note: 'Menu servido à mesa, com opções vegetariana e sem glúten.' },
     { time: '15h00', title: 'Festa', note: 'A música começa e a pista dificilmente esvazia.' },
@@ -106,7 +108,7 @@ export const DETAILS = {
 
 export const FEED = {
   kicker: 'Lucas & Mayara',
-  ribbon: '10 de setembro de 2027 · Bougainville Espaço · Ananindeua, PA',
+  ribbon: `${EVENT_DATE_LABEL} · ${EVENT.venue.name} · ${EVENT.city}`,
 }
 
 const couplePhoto = (file: string) => `${import.meta.env.BASE_URL}images/casal/${file}`
@@ -222,7 +224,7 @@ export const GIFTS_COPY = {
 }
 
 export const FOOTER = {
-  blurb: 'Lucas e Mayara se casam em 10 de setembro de 2027, no Bougainville Espaço, em Ananindeua. Este site é o convite, a confirmação e a lista de presentes.',
+  blurb: `Lucas e Mayara se casam em ${EVENT_DATE_LABEL}, no ${EVENT.venue.name}, em Ananindeua. Este site é o convite, a confirmação e a lista de presentes.`,
   columns: [
     { title: 'O casamento', links: [{ label: 'O convite', to: '/' }, { label: 'O casal', to: '/#o-casal' }, { label: 'O dia', to: '/detalhes' }] },
     { title: 'Para os convidados', links: [{ label: 'Confirmar presença', to: '/#confirmar' }, { label: 'Presentes', to: '/presentes' }] },

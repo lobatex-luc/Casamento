@@ -1,3 +1,4 @@
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { COUPLE, EVENT, FOOTER } from '../data'
@@ -31,8 +32,9 @@ export function Footer() {
                 <ul className="flex flex-col">
                   {c.links.map((l) => (
                     <li key={l.to}>
-                      <Link to={l.to} className="inline-flex min-h-10 items-center text-[15px] text-ink hov:underline hov:underline-offset-4">
-                        {l.label}
+                      <Link to={l.to} className="inline-flex min-h-10 items-center gap-1.5 text-[15px] text-ink hov:underline hov:underline-offset-4">
+                        <ChevronRight className="size-3.5 shrink-0 text-olive-ink" aria-hidden />
+                        <span>{l.label}</span>
                       </Link>
                     </li>
                   ))}

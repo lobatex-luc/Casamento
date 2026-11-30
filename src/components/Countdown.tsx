@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 
+import { EVENT } from '../data'
 import { Card } from './Card'
 
-// Data e hora do casamento, no fuso de Brasília. Mude aqui se precisar.
-export const WEDDING_AT = new Date('2027-09-10T10:00:00-03:00')
+// A cerimônia em Ananindeua segue o fuso de Brasília.
+export const WEDDING_AT = new Date(`${EVENT.date}T${EVENT.time}:00-03:00`)
 
 const DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' })
 const WEDDING_DAY = DAY.format(WEDDING_AT)
