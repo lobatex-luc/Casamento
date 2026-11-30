@@ -9,12 +9,11 @@ import { Countdown } from '../components/Countdown'
 import { FamilyConfirm } from '../components/FamilyConfirm'
 import { Field, Input } from '../components/Field'
 import { HeroSlides } from '../components/HeroSlides'
-import { Marquee } from '../components/Marquee'
 import { Monogram } from '../components/Monogram'
 import { Photo } from '../components/Photo'
 import { SectionHeading } from '../components/SectionHeading'
 import { Sprig } from '../components/Sprig'
-import { COUPLE, COUPLE_PHOTOS, EVENT, EVENT_DATE_LABEL, FEED, HOME, WHATSAPP } from '../data'
+import { COUPLE, COUPLE_PHOTOS, EVENT, EVENT_DATE_LABEL, HOME, WHATSAPP } from '../data'
 import { getJson } from '../lib/api'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -173,8 +172,6 @@ export function Home() {
           ))}
         </div>
       </section>
-
-      <Marquee text={FEED.ribbon} />
 
       <section className="frame border-t border-line px-5 py-12 sm:px-10 lg:px-20 lg:py-14">
         <Countdown />
