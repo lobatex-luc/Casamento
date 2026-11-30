@@ -28,7 +28,11 @@ function apiPlugin(env: Record<string, string>): Plugin {
             body: method === 'GET' || method === 'HEAD' || !chunks.length ? undefined : Buffer.concat(chunks),
           })
           const { default: app } = await import('./src/server/app')
-          const response = await app.fetch(request, { STRIPE_SECRET_KEY: env.STRIPE_SECRET_KEY, SITE_ORIGIN: env.SITE_ORIGIN })
+          const response = await app.fetch(request, {
+            STRIPE_SECRET_KEY: env.STRIPE_SECRET_KEY,
+            MERCADO_PAGO_ACCESS_TOKEN: env.MERCADO_PAGO_ACCESS_TOKEN,
+            SITE_ORIGIN: env.SITE_ORIGIN,
+          })
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))
           res.end(Buffer.from(await response.arrayBuffer()))
