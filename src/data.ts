@@ -11,7 +11,7 @@ export const COUPLE = {
 
 export const EVENT = {
   date: '2027-09-11',
-  time: '09:30',
+  time: '10:00',
   city: 'Ananindeua, PA',
   venue: {
     name: 'Bougainville Espaço',
@@ -82,12 +82,11 @@ export const DETAILS = {
   body: `A cerimônia começa às ${EVENT.time}, no ${EVENT.venue.name}, em ${EVENT.city}. Chegue com um pouco de antecedência para se acomodar com calma.`,
   scheduleTitle: 'A ordem do dia',
   schedule: [
-    { time: '09:00', title: 'Chegada dos convidados', note: 'Café, água e um lugar à sombra para conversar.' },
-    { time: EVENT.time, title: 'Cerimônia', note: 'Pedimos que os celulares fiquem guardados durante a cerimônia.' },
-    { time: '11h00', title: 'Coquetel', note: 'Petiscos, drinks e a foto que a gente vai querer ter de todo mundo.' },
-    { time: '13h00', title: 'Almoço', note: 'Menu servido à mesa, com opções vegetariana e sem glúten.' },
-    { time: '15h00', title: 'Festa', note: 'A música começa e a pista dificilmente esvazia.' },
-    { time: '18h00', title: 'Despedida', note: 'Um café, um abraço e até a próxima.' },
+    { time: '09:00', title: 'Chegada dos convidados', note: 'Recepção e acomodação dos convidados.' },
+    { time: EVENT.time, title: 'Cerimônia', note: 'Celebração do nosso casamento.' },
+    { time: '11:00', title: 'Almoço', note: 'Momento de confraternização à mesa.' },
+    { time: '13:00', title: 'Finalização', note: 'Encerramento das celebrações.' },
+    { time: '14:00', title: 'Despedida', note: 'Agradecimentos e despedida dos convidados.' },
   ],
   infoTitle: 'Antes de vir',
   info: [
