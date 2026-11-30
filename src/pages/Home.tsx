@@ -1,4 +1,5 @@
-import { MapPin } from 'lucide-react'
+import { CalendarDays, CalendarPlus, Clock, MapPin } from 'lucide-react'
+import { motion } from 'motion/react'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 
 import { Button, ButtonAnchor, ButtonLink } from '../components/Button'
@@ -96,6 +97,37 @@ function Confirm() {
   )
 }
 
+function downloadCeremonyCalendar() {
+  const escapeIcs = (value: string) => value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;')
+  const stamp = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z')
+  // Ananindeua follows UTC-03:00. No end time has been specified.
+  const start = new Date(EVENT.date + 'T' + EVENT.time + ':00-03:00')
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Lucas e Mayara//Casamento//PT-BR',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:cerimonia-' + EVENT.date + '@lucasemayara',
+    'DTSTAMP:' + stamp(new Date()),
+    'DTSTART:' + stamp(start),
+    'SUMMARY:' + escapeIcs('Casamento de ' + COUPLE.a + ' e ' + COUPLE.b),
+    'LOCATION:' + escapeIcs(EVENT.venue.name + ' — ' + EVENT.venue.address),
+    'DESCRIPTION:' + escapeIcs('Cerimônia de casamento. Como chegar: ' + EVENT.mapsUrl),
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ]
+  const url = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'casamento-lucas-e-mayara.ics'
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 export function Home() {
   useDocumentTitle(`${COUPLE.a} & ${COUPLE.b} · ${EVENT_DATE_LABEL}`)
   const [year, month, day] = EVENT.date.split('-')
@@ -174,26 +206,55 @@ export function Home() {
 
       <Confirm />
 
-      <section id="recepcao" className="frame scroll-mt-24 border-t border-line px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div className="flex flex-col gap-5">
-            <SectionHeading title={HOME.venueTitle} body={HOME.venueBody} />
-            <p className="flex items-start gap-2 text-[14.5px] text-body">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-olive-ink" aria-hidden />
-              <span>
-                {EVENT.venue.name || 'Local a definir'} · {EVENT.venue.address}
+      <section id="recepcao" aria-labelledby="cerimonia-title" className="frame scroll-mt-24 border-t border-line px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55 }}
+          className="mx-auto flex max-w-5xl flex-col items-center text-center"
+        >
+          <Sprig />
+          <p className="eyebrow mt-5">O nosso grande dia</p>
+          <h2 id="cerimonia-title" className="display mt-2 text-[clamp(42px,5vw,64px)] leading-none text-olive-ink">{HOME.venueTitle}</h2>
+          <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-body">
+            Com alegria, convidamos você a celebrar conosco o início de uma nova história.
+          </p>
+
+          <div className="mt-9 grid w-full divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="flex flex-col items-center gap-2 px-4 py-7">
+              <CalendarDays className="mb-1 size-6 text-olive-ink" strokeWidth={1.4} aria-hidden />
+              <span className="eyebrow">Data</span>
+              <time dateTime={EVENT.date} className="display text-[clamp(27px,3vw,34px)] leading-tight text-ink">
+                {new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(EVENT.date + 'T12:00:00Z'))}
+              </time>
+              <span className="text-sm capitalize text-muted">
+                {new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' }).format(new Date(EVENT.date + 'T12:00:00Z'))}, {year}
               </span>
-            </p>
-            <div>
-              <ButtonAnchor href={EVENT.mapsUrl} target="_blank" rel="noreferrer" variant="outline" arrow>
-                Ver no mapa
-              </ButtonAnchor>
+            </div>
+            <div className="flex flex-col items-center gap-2 px-4 py-7">
+              <Clock className="mb-1 size-6 text-olive-ink" strokeWidth={1.4} aria-hidden />
+              <span className="eyebrow">Horário</span>
+              <time dateTime={EVENT.time} className="display text-[clamp(27px,3vw,34px)] leading-tight text-ink">{EVENT.time}</time>
+              <span className="text-sm text-muted">Início da cerimônia</span>
+            </div>
+            <div className="flex flex-col items-center gap-2 px-4 py-7">
+              <MapPin className="mb-1 size-6 text-olive-ink" strokeWidth={1.4} aria-hidden />
+              <span className="eyebrow">Local</span>
+              <p className="display text-[clamp(27px,3vw,34px)] leading-tight text-ink">{EVENT.venue.name || 'Local a definir'}</p>
+              <span className="text-sm text-muted">{EVENT.city}</span>
             </div>
           </div>
-          <Card tone="paper" className="flex flex-col gap-3 p-6 sm:p-7">
-            <time dateTime={EVENT.time} className="display text-[clamp(34px,4vw,46px)] leading-none text-ink">{EVENT.time}</time>
-          </Card>
-        </div>
+          <p className="mt-6 max-w-xl text-[14px] leading-relaxed text-muted">{EVENT.venue.address}</p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <ButtonAnchor href={EVENT.mapsUrl} target="_blank" rel="noreferrer" icon={<MapPin className="size-4" aria-hidden />} arrow>
+              Como chegar
+            </ButtonAnchor>
+            <Button variant="outline" icon={<CalendarPlus className="size-4" aria-hidden />} onClick={downloadCeremonyCalendar}>
+              Adicionar ao calendário
+            </Button>
+          </div>
+        </motion.div>
       </section>
 
       <section className="frame border-t border-line bg-paper px-5 py-14 sm:px-10 lg:px-20 lg:py-20">
