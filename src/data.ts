@@ -1,5 +1,4 @@
-// Todo o texto e os dados do convite de Lucas e Mayara vivem aqui. Mude os
-// nomes, a data, o local, os convidados e os presentes nesta única file.
+// Textos e dados públicos do convite de Lucas e Mayara.
 import { longDate } from './lib/format'
 import { IMAGES, imageUrl } from './lib/images'
 
@@ -43,10 +42,10 @@ export const NAV = [
 export const MENU = [
   { label: 'O convite', to: '/', note: 'O começo de tudo' },
   { label: 'O casal', to: '/#o-casal', note: 'Nossa história' },
-  { label: 'Confirmação de presença', to: '/#confirmar', note: 'Pelo WhatsApp' },
+  { label: 'Confirmação de presença', to: '/#confirmar', note: 'Confirme sua presença' },
   { label: 'Cerimônia', to: '/#recepcao', note: `${EVENT.venue.name} · ${EVENT.time}` },
   { label: 'O dia', to: '/detalhes', note: 'Horários e como chegar' },
-  { label: 'Presentes', to: '/presentes', note: 'Lista e cota da lua de mel' },
+  { label: 'Presentes', to: '/presentes', note: 'Lista e contribuição para a lua de mel' },
 ]
 
 export const HOME = {
@@ -74,7 +73,7 @@ export const HOME = {
   rsvpTitle: 'Confirme sua presença',
   rsvpBody: 'Escreva o nome do convite e quantas pessoas vêm. A confirmação abre no WhatsApp, já com a mensagem pronta.',
   giftsTitle: 'Lista de presentes',
-  giftsBody: 'Se desejar nos presentear, a lista está pronta: são itens simbólicos e uma cota para a lua de mel.',
+  giftsBody: 'Se desejar nos presentear, você pode escolher um item da lista ou ajudar na lua de mel.',
 }
 
 export const DETAILS = {

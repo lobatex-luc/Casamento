@@ -47,7 +47,7 @@ const badJson = () => Response.json({ error: 'Envie um objeto JSON.' }, { status
 const siteOrigin = (requestUrl: string, env: Env) => (env.SITE_ORIGIN?.trim() || new URL(requestUrl).origin).replace(/\/$/, '')
 const mercadoPago = (env: Env): MercadoPagoConfig | null => {
   const token = env.MERCADO_PAGO_ACCESS_TOKEN?.trim()
-  if (!token || token === 'NAO_CONFIGURADO' || !env.MERCADO_PAGO_MODE) return null
+  if (!token || !env.MERCADO_PAGO_MODE) return null
   return { token, mode: env.MERCADO_PAGO_MODE }
 }
 
